@@ -7,7 +7,7 @@ async function login(page:Page,name:string){await page.goto("/");await page.loca
 async function noOverflow(page:Page){await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}
 test("public routes, responsive seven locales and keyboard navigation",async({page},info)=>{
  test.setTimeout(120000);
- await page.goto("/");await page.locator("header select").first().selectOption("en");await expect(page.getByRole("heading",{level:1})).toContainText("Turn website traffic");
+ await page.goto("/");await page.locator("header select").first().selectOption("en");await expect(page.getByRole("heading",{level:1})).toContainText("Manage promotion");
  for(const width of [1440,768,390,375]){await page.setViewportSize({width,height:900});await noOverflow(page);if(width===1440||width===390)await info.attach("home-"+width,{body:await page.screenshot({fullPage:true}),contentType:"image/png"});}
  for(const l of ["it","ru","uk","fr","de","es","en"]){await page.locator("header select").first().selectOption(l);await expect(page.locator("html")).toHaveAttribute("lang",l);await noOverflow(page);await page.goto("/pricing");await expect(page.locator(".price-tile")).toHaveCount(4);await noOverflow(page);await page.goto("/");}
  await page.setViewportSize({width:1440,height:900});for(const path of paths){await page.goto(path);await expect(page.locator("main h1")).toBeVisible();await expect(page.locator("main")).not.toContainText("This module is reserved");}
