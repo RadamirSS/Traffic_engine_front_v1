@@ -1,0 +1,14 @@
+import {allowedTenant,canRename,clock,renameSchema,workspaceFor, type Context,type Result,type State,type Project,type Workspace} from "../domain/model";
+import type {Storage} from "./storage";
+import {seed} from "./seed";
+const fail=(code:"FORBIDDEN"|"NOT_FOUND"|"VALIDATION"|"CONFLICT"|"UNAVAILABLE")=>({ok:false as const,code});
+const ok=<T>(data:T):Result<T>=>({ok:true,data});
+function scope(state:State,ctx:Context){const persona=state.personas.find(p=>p.id===ctx.personaId);return persona&&state.tenants.some(t=>t.id===ctx.tenantId)&&allowedTenant(persona,ctx.tenantId)?persona:undefined;}
+export class DemoAdapter{
+ constructor(private storage:Storage){}
+ async personas():Promise<Result<State["personas"]>>{try{return ok((await this.storage.read()).personas);}catch{return fail("UNAVAILABLE");}}
+ async tenants(personaId:string):Promise<Result<State["tenants"]>>{try{const s=await this.storage.read(),p=s.personas.find(p=>p.id===personaId);return p?ok(s.tenants.filter(t=>allowedTenant(p,t.id))):fail("FORBIDDEN");}catch{return fail("UNAVAILABLE");}}
+ async view(ctx:Context,workspace:Workspace):Promise<Result<{projects:Project[];events:State["events"];audit:State["audit"];editable:boolean}>>{try{const s=await this.storage.read(),p=scope(s,ctx);if(!p||workspaceFor(p.role)!==workspace)return fail("FORBIDDEN");return ok({projects:s.projects.filter(x=>x.tenantId===ctx.tenantId),events:s.events.filter(x=>x.tenantId===ctx.tenantId&&x.classification==="marketing"),audit:s.audit.filter(x=>x.tenantId===ctx.tenantId),editable:canRename(p)});}catch{return fail("UNAVAILABLE");}}
+ async rename(ctx:Context,projectId:string,input:unknown):Promise<Result<Project>>{const parsed=renameSchema.safeParse(input);if(!parsed.success)return fail("VALIDATION");try{return await this.storage.mutate<Result<Project>>(s=>{const p=scope(s,ctx);if(!p||!canRename(p))return {state:s,result:fail("FORBIDDEN")};const item=s.projects.find(x=>x.id===projectId&&x.tenantId===ctx.tenantId);if(!item)return {state:s,result:fail("NOT_FOUND")};if(item.revision!==parsed.data.expectedRevision)return {state:s,result:fail("CONFLICT")};const updated={...item,name:parsed.data.name,revision:item.revision+1,updatedAt:clock};return {state:{...s,revision:s.revision+1,projects:s.projects.map(x=>x.id===item.id?updated:x),audit:[...s.audit,{id:"a-"+(s.revision+1),tenantId:ctx.tenantId,actor:p.id,projectId,action:"project.rename",at:clock}]},result:ok(updated)};});}catch{return fail("UNAVAILABLE");}}
+ async reset(personaId:string):Promise<Result<boolean>>{if(personaId!=="admin")return fail("FORBIDDEN");try{return await this.storage.mutate(s=>({state:{...seed(),revision:s.revision+1},result:ok(true)}));}catch{return fail("UNAVAILABLE");}}
+}
