@@ -1,0 +1,5224 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Traffic Engine v1 backend handoff draft",
+    "version": "0.5.0",
+    "description": "NON-EXECUTABLE design contract. No production endpoints, tokens or provider integrations. All examples fictional. Simulation commands require separate environment and server-derived authorization."
+  },
+  "servers": [
+    {
+      "url": "https://traffic-engine-api.invalid",
+      "description": "Fictional placeholder — never call"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/control/commands": {
+      "post": {
+        "operationId": "controlCommand",
+        "summary": "Control validated demo command",
+        "description": "Draft only. Authenticate and authorize server-side; never trust a browser persona. Fixture operations are not live integrations.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlCommand"
+              },
+              "example": {
+                "type": "project.create",
+                "tenantId": "master",
+                "name": "Demo project",
+                "vertical": "beauty",
+                "goal": "booking",
+                "locale": "it"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                },
+                "example": {
+                  "ok": true,
+                  "data": "fixture-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/control": {
+      "get": {
+        "operationId": "controlView",
+        "summary": "Authorized scoped snapshot",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Typed snapshot defined in corresponding adapter; expanded schema remains a backend handoff task."
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/marketing/commands": {
+      "post": {
+        "operationId": "marketingCommand",
+        "summary": "Marketing validated demo command",
+        "description": "Draft only. Authenticate and authorize server-side; never trust a browser persona. Fixture operations are not live integrations.",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketingCommand"
+              },
+              "example": {
+                "type": "campaign.state",
+                "id": "campaign-demo",
+                "revision": 4,
+                "status": "paused"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                },
+                "example": {
+                  "ok": true,
+                  "data": "fixture-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/marketing": {
+      "get": {
+        "operationId": "marketingView",
+        "summary": "Authorized scoped snapshot",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Typed snapshot defined in corresponding adapter; expanded schema remains a backend handoff task."
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/client/commands": {
+      "post": {
+        "operationId": "clientCommand",
+        "summary": "Client validated demo command",
+        "description": "Draft only. Authenticate and authorize server-side; never trust a browser persona. Fixture operations are not live integrations.",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientCommand"
+              },
+              "example": {
+                "type": "service.priority",
+                "id": "offer-demo",
+                "revision": 2,
+                "priority": 5
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                },
+                "example": {
+                  "ok": true,
+                  "data": "fixture-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/client": {
+      "get": {
+        "operationId": "clientView",
+        "summary": "Authorized scoped snapshot",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Typed snapshot defined in corresponding adapter; expanded schema remains a backend handoff task."
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/billing/commands": {
+      "post": {
+        "operationId": "billingCommand",
+        "summary": "Billing validated demo command",
+        "description": "Draft only. Authenticate and authorize server-side; never trust a browser persona. Fixture operations are not live integrations.",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BillingCommand"
+              },
+              "example": {
+                "type": "subscription.select",
+                "revision": 0,
+                "planId": "business-v1",
+                "extras": {
+                  "projects": 1,
+                  "materials": 1,
+                  "landing": true
+                },
+                "budgetMinor": 25000,
+                "key": "fixture-select-1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                },
+                "example": {
+                  "ok": true,
+                  "data": "fixture-id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/billing": {
+      "get": {
+        "operationId": "billingView",
+        "summary": "Authorized scoped snapshot",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scoped result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BillingView"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/projects/{projectId}/name": {
+      "patch": {
+        "operationId": "renameProject",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rename"
+              },
+              "example": {
+                "name": "New demo name",
+                "expectedRevision": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Renamed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Project"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants": {
+      "get": {
+        "operationId": "listTenants",
+        "responses": {
+          "200": {
+            "description": "Authorized tenants",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Tenant"
+                      },
+                      "minItems": 0
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/workspace": {
+      "get": {
+        "operationId": "foundationView",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "client",
+                "partner"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scoped workspace",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "projects": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Project"
+                          },
+                          "minItems": 0
+                        },
+                        "events": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "audit": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "editable": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "projects",
+                        "events",
+                        "audit",
+                        "editable"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/partner/portfolio": {
+      "get": {
+        "operationId": "partnerPortfolio",
+        "responses": {
+          "200": {
+            "description": "Only explicitly granted clients and agency seats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/billing/quote": {
+      "post": {
+        "operationId": "billingQuote",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "planId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150
+                  },
+                  "extras": {
+                    "$ref": "#/components/schemas/Extras"
+                  },
+                  "budgetMinor": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  }
+                },
+                "required": [
+                  "planId",
+                  "extras",
+                  "budgetMinor"
+                ]
+              },
+              "example": {
+                "planId": "business-v1",
+                "extras": {
+                  "projects": 1,
+                  "materials": 1,
+                  "landing": true
+                },
+                "budgetMinor": 25000
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recompute quote server-side; not payment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Quote"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "data": {
+                    "lines": [
+                      {
+                        "code": "plan",
+                        "quantity": 1,
+                        "unitMinor": 19900
+                      },
+                      {
+                        "code": "projects",
+                        "quantity": 1,
+                        "unitMinor": 2900
+                      },
+                      {
+                        "code": "materials",
+                        "quantity": 1,
+                        "unitMinor": 3900
+                      },
+                      {
+                        "code": "landing",
+                        "quantity": 1,
+                        "unitMinor": 14900
+                      }
+                    ],
+                    "recurring": 26700,
+                    "oneOff": 14900,
+                    "invoiceMinor": 41600,
+                    "budgetMinor": 25000,
+                    "totalMinor": 66600
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "CONFLICT"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Typed error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "code": "VALIDATION"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Future authentication; no demo token"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "const": false
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "VALIDATION",
+              "CONFLICT",
+              "UNAVAILABLE",
+              "INVALID_TARGET",
+              "LIMIT_EXCEEDED",
+              "UNAPPROVED",
+              "BUDGET_EXHAUSTED"
+            ]
+          }
+        },
+        "required": [
+          "ok",
+          "code"
+        ]
+      },
+      "CommandResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          }
+        },
+        "required": [
+          "ok",
+          "data"
+        ]
+      },
+      "PlanFields": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "starter",
+              "business",
+              "professional",
+              "agency"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "priceMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "projects": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "campaigns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "materials": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "priceMinor",
+          "projects",
+          "campaigns",
+          "materials"
+        ]
+      },
+      "Extras": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "projects": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "materials": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "landing": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "projects",
+          "materials",
+          "landing"
+        ]
+      },
+      "CampaignFields": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "traffic",
+              "booking",
+              "lead",
+              "sale",
+              "registration",
+              "awareness"
+            ]
+          },
+          "offerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "destinationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "channelIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "it",
+              "ru",
+              "uk",
+              "fr",
+              "de",
+              "es"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "format": "date"
+          },
+          "end": {
+            "type": "string",
+            "format": "date"
+          },
+          "budgetMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "review",
+              "preapproved"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "goal",
+          "offerId",
+          "destinationId",
+          "channelIds",
+          "audience",
+          "locale",
+          "start",
+          "end",
+          "budgetMinor",
+          "mode"
+        ]
+      },
+      "ProfileFields": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "master",
+              "salon",
+              "business"
+            ]
+          },
+          "city": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "traffic",
+              "booking",
+              "lead",
+              "sale"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "it",
+              "ru",
+              "uk",
+              "fr",
+              "de",
+              "es"
+            ]
+          },
+          "budgetMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "discountMax": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "automation": {
+            "type": "boolean"
+          },
+          "notifications": {
+            "type": "boolean"
+          },
+          "plan": {
+            "type": "string",
+            "enum": [
+              "starter",
+              "business",
+              "professional"
+            ]
+          },
+          "brandColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "city",
+          "goal",
+          "locale",
+          "budgetMinor",
+          "discountMax",
+          "automation",
+          "notifications",
+          "plan",
+          "brandColor"
+        ]
+      },
+      "Tenant": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "internal",
+              "client",
+              "agency"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ]
+      },
+      "Project": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "vertical": {
+            "type": "string",
+            "enum": [
+              "beauty",
+              "automotive",
+              "property",
+              "internal"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "traffic",
+              "booking",
+              "lead",
+              "sale"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "it",
+              "ru",
+              "uk",
+              "fr",
+              "de",
+              "es"
+            ]
+          },
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "fixture": {
+                "type": "string",
+                "enum": [
+                  "mobile-sandbox",
+                  "booking-sandbox",
+                  "analytics-sandbox"
+                ]
+              },
+              "approvedBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "approvedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              }
+            },
+            "required": [
+              "fixture",
+              "approvedBy",
+              "approvedAt",
+              "owner"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "name",
+          "vertical",
+          "revision",
+          "updatedAt"
+        ]
+      },
+      "Subscription": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "planId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "past_due",
+              "suspended",
+              "cancelled"
+            ]
+          },
+          "extras": {
+            "$ref": "#/components/schemas/Extras"
+          },
+          "budgetMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "materialBaseline": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currentInvoiceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "planId",
+          "revision",
+          "period",
+          "status",
+          "extras",
+          "budgetMinor",
+          "materialBaseline",
+          "currentInvoiceId"
+        ]
+      },
+      "InvoiceLine": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "plan",
+              "projects",
+              "materials",
+              "landing"
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "unitMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "code",
+          "quantity",
+          "unitMinor"
+        ]
+      },
+      "Invoice": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "planId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvoiceLine"
+            },
+            "minItems": 1
+          },
+          "totalMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "currency": {
+            "const": "EUR"
+          },
+          "issuedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "classification": {
+            "const": "billing-fixture"
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "planId",
+          "period",
+          "lines",
+          "totalMinor",
+          "currency",
+          "issuedAt",
+          "classification"
+        ]
+      },
+      "LedgerEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "invoiceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "payment",
+              "credit"
+            ]
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "classification": {
+            "const": "billing-fixture"
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "invoiceId",
+          "kind",
+          "amountMinor",
+          "at",
+          "classification"
+        ]
+      },
+      "Connector": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "beauty",
+              "website",
+              "meta",
+              "tiktok",
+              "youtube",
+              "analytics",
+              "stripe",
+              "farm",
+              "custom"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "connected",
+              "disconnected",
+              "failed",
+              "expired"
+            ]
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "services",
+                "availability",
+                "bookings",
+                "website",
+                "approved-content",
+                "attribution",
+                "billing-preview",
+                "authorized-qa",
+                "contract-preview"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "fixture": {
+            "const": "local-demo"
+          },
+          "syncs": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "projectId",
+          "revision",
+          "kind",
+          "status",
+          "capabilities",
+          "fixture",
+          "syncs"
+        ]
+      },
+      "SyncLog": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "connectorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "connected",
+              "disconnected",
+              "failed",
+              "expired",
+              "synced",
+              "reconnected"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "projectId",
+          "connectorId",
+          "status",
+          "at"
+        ]
+      },
+      "Conversion": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "bookingId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "paid",
+              "refunded"
+            ]
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "classification": {
+            "const": "crm-fixture"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "projectId",
+          "bookingId",
+          "kind",
+          "amountMinor",
+          "classification",
+          "at"
+        ]
+      },
+      "Booking": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "campaignId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "offerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "customerRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "booked",
+              "cancelled",
+              "completed",
+              "paid",
+              "refunded"
+            ]
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "classification": {
+            "const": "crm-fixture"
+          },
+          "newCustomer": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "projectId",
+          "revision",
+          "campaignId",
+          "offerId",
+          "customerRef",
+          "status",
+          "amountMinor",
+          "classification",
+          "newCustomer"
+        ]
+      },
+      "Usage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "projects": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "campaigns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "materials": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "allocated": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "spent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "reserved": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "projects",
+          "campaigns",
+          "materials",
+          "allocated",
+          "spent",
+          "reserved"
+        ]
+      },
+      "Settings": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "const": "EUR"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "it",
+              "ru",
+              "uk",
+              "fr",
+              "de",
+              "es"
+            ]
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "template",
+              "local-preview",
+              "cloud-preview"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "currency",
+          "locale",
+          "provider",
+          "revision"
+        ]
+      },
+      "Quote": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvoiceLine"
+            },
+            "minItems": 0
+          },
+          "recurring": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "oneOff": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "invoiceMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "budgetMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "totalMinor": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "lines",
+          "recurring",
+          "oneOff",
+          "invoiceMinor",
+          "budgetMinor",
+          "totalMinor"
+        ]
+      },
+      "Rename": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "name",
+          "expectedRevision"
+        ]
+      },
+      "Plan": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "starter",
+              "business",
+              "professional",
+              "agency"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "priceMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "projects": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "campaigns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "materials": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "archived": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "priceMinor",
+          "projects",
+          "campaigns",
+          "materials",
+          "id",
+          "version",
+          "revision",
+          "archived"
+        ]
+      },
+      "BillingView": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "operator",
+              "editor",
+              "finance",
+              "clientOwner",
+              "clientStaff",
+              "agencyOwner",
+              "analyst"
+            ]
+          },
+          "tenant": {
+            "$ref": "#/components/schemas/Tenant"
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Plan"
+            },
+            "minItems": 0
+          },
+          "subscription": {
+            "$ref": "#/components/schemas/Subscription"
+          },
+          "invoices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Invoice"
+            },
+            "minItems": 0
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LedgerEntry"
+            },
+            "minItems": 0
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            },
+            "minItems": 0
+          },
+          "connectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Connector"
+            },
+            "minItems": 0
+          },
+          "logs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SyncLog"
+            },
+            "minItems": 0
+          },
+          "bookings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Booking"
+            },
+            "minItems": 0
+          },
+          "conversions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Conversion"
+            },
+            "minItems": 0
+          },
+          "usage": {
+            "$ref": "#/components/schemas/Usage"
+          },
+          "internalCosts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "projectId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                "marketingMinor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "qaMinor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000000
+                }
+              },
+              "required": [
+                "projectId",
+                "marketingMinor",
+                "qaMinor"
+              ]
+            },
+            "minItems": 0
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          },
+          "canBill": {
+            "type": "boolean"
+          },
+          "canConnect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "revision",
+          "role",
+          "tenant",
+          "plans",
+          "invoices",
+          "entries",
+          "projects",
+          "connectors",
+          "logs",
+          "bookings",
+          "conversions",
+          "usage",
+          "internalCosts",
+          "settings",
+          "canBill",
+          "canConnect"
+        ]
+      },
+      "ControlCommand": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "tenant.create"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "client",
+                  "internal",
+                  "agency"
+                ]
+              },
+              "owner": {
+                "type": "string",
+                "enum": [
+                  "master",
+                  "salon",
+                  "agency",
+                  "admin"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "name",
+              "kind",
+              "owner"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "tenant.edit"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "owner": {
+                "type": "string",
+                "enum": [
+                  "master",
+                  "salon",
+                  "agency",
+                  "admin"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "name",
+              "owner"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "tenant.archive"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "project.create"
+              },
+              "tenantId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "vertical": {
+                "type": "string",
+                "enum": [
+                  "beauty",
+                  "automotive",
+                  "property",
+                  "internal"
+                ]
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "traffic",
+                  "booking",
+                  "lead",
+                  "sale"
+                ]
+              },
+              "locale": {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "it",
+                  "ru",
+                  "uk",
+                  "fr",
+                  "de",
+                  "es"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "tenantId",
+              "name",
+              "vertical",
+              "goal",
+              "locale"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "project.edit"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "vertical": {
+                "type": "string",
+                "enum": [
+                  "beauty",
+                  "automotive",
+                  "property",
+                  "internal"
+                ]
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "traffic",
+                  "booking",
+                  "lead",
+                  "sale"
+                ]
+              },
+              "locale": {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "it",
+                  "ru",
+                  "uk",
+                  "fr",
+                  "de",
+                  "es"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "name",
+              "vertical",
+              "goal",
+              "locale"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "project.archive"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "target.assign"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fixture": {
+                "type": "string",
+                "enum": [
+                  "mobile-sandbox",
+                  "booking-sandbox",
+                  "analytics-sandbox"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "fixture"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "target.revoke"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "device.status"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "ready",
+                  "maintenance",
+                  "offline"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "status"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "job.create"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "profile": {
+                "type": "string",
+                "enum": [
+                  "mobile",
+                  "booking",
+                  "accessibility",
+                  "links",
+                  "instrumentation",
+                  "load"
+                ]
+              },
+              "group": {
+                "type": "string",
+                "enum": [
+                  "android-a",
+                  "android-b"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision",
+              "profile",
+              "group"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "job.start"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "job.finish"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "outcome"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "job.cancel"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "job.retry"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "emergency.stop"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "emergency.resume"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "revision"
+            ]
+          }
+        ]
+      },
+      "MarketingCommand": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "project.setup"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "brand.save"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision",
+              "name",
+              "color"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "offer.update"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "priceMinor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "available": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "priceMinor",
+              "available"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "destination.verify"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "verified"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "channel.authorize"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "authorized": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "authorized"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "campaign.create"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fields": {
+                "$ref": "#/components/schemas/CampaignFields"
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision",
+              "fields"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "campaign.edit"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fields": {
+                "$ref": "#/components/schemas/CampaignFields"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "fields"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "campaign.state"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "paused",
+                  "active",
+                  "completed",
+                  "cancelled"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "status"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "asset.add"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "mime": {
+                "type": "string",
+                "enum": [
+                  "image/png",
+                  "image/jpeg",
+                  "image/webp",
+                  "video/mp4"
+                ]
+              },
+              "preview": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2800000
+              },
+              "rights": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "name",
+              "mime",
+              "preview",
+              "rights"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "asset.update"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rights": {
+                "type": "boolean"
+              },
+              "archived": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "rights",
+              "archived"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "content.create"
+              },
+              "campaignId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "locale": {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "it",
+                  "ru",
+                  "uk",
+                  "fr",
+                  "de",
+                  "es"
+                ]
+              },
+              "format": {
+                "type": "string",
+                "enum": [
+                  "post",
+                  "story",
+                  "video",
+                  "article"
+                ]
+              },
+              "template": {
+                "type": "string",
+                "enum": [
+                  "service",
+                  "offer",
+                  "educational"
+                ]
+              },
+              "assetId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              }
+            },
+            "required": [
+              "type",
+              "campaignId",
+              "revision",
+              "locale",
+              "format",
+              "template"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "content.edit"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "title": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000
+              },
+              "assetId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "title",
+              "body"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "content.review"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "submit",
+                  "approve",
+                  "reject"
+                ]
+              },
+              "feedback": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "decision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "placement.schedule"
+              },
+              "campaignId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "contentId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "channelId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "type",
+              "campaignId",
+              "revision",
+              "contentId",
+              "channelId",
+              "date"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "placement.reschedule"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "date"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "placement.cancel"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "placement.advance"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "delivered",
+                  "failed"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "outcome"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "rule.create"
+              },
+              "campaignId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "trigger": {
+                "type": "string",
+                "enum": [
+                  "offerUnavailable",
+                  "budgetReached"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "campaignId",
+              "revision",
+              "trigger"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "rule.toggle"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "enabled"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "rule.evaluate"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          }
+        ]
+      },
+      "ClientCommand": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "profile.save"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fields": {
+                "$ref": "#/components/schemas/ProfileFields"
+              },
+              "domain": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{2,60}\\.invalid$"
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision",
+              "fields",
+              "domain"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "marketing.pause"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "paused": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision",
+              "paused"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "service.create"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "priceMinor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "duration": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 480
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "available": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision",
+              "name",
+              "priceMinor",
+              "duration",
+              "priority",
+              "available"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "service.edit"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "priceMinor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "duration": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 480
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "available": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "name",
+              "priceMinor",
+              "duration",
+              "priority",
+              "available"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "service.priority"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "priority"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "crm.availability"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "available": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "available"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "agency.request"
+              },
+              "code": {
+                "type": "string",
+                "enum": [
+                  "master-demo",
+                  "salon-demo"
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "code",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "agency.decide"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "accepted": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "accepted"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "crm.connect"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "connected": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision",
+              "connected"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "crm.import"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "booking.create"
+              },
+              "campaignId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "customer": {
+                "type": "string",
+                "enum": [
+                  "first",
+                  "returning"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "campaignId",
+              "revision",
+              "customer"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "booking.advance"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "cancelled",
+                  "completed",
+                  "paid",
+                  "refunded"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "status"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "agency.grant"
+              },
+              "tenantId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "granted": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "tenantId",
+              "revision",
+              "granted"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "seat.create"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "manager",
+                  "editor",
+                  "viewer"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "revision",
+              "name",
+              "role"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "seat.edit"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "manager",
+                  "editor",
+                  "viewer"
+                ]
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "role",
+              "active"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "calendar.request"
+              },
+              "placementId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "type",
+              "placementId",
+              "revision",
+              "date"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "calendar.resolve"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "accepted": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "BillingCommand": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "plan.version"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fields": {
+                "$ref": "#/components/schemas/PlanFields"
+              }
+            },
+            "required": [
+              "type",
+              "revision",
+              "fields"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "plan.archive"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "subscription.select"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "planId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "extras": {
+                "$ref": "#/components/schemas/Extras"
+              },
+              "budgetMinor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              }
+            },
+            "required": [
+              "type",
+              "revision",
+              "planId",
+              "extras",
+              "budgetMinor",
+              "key"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "subscription.renew"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "success",
+                  "failure"
+                ]
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              }
+            },
+            "required": [
+              "type",
+              "revision",
+              "outcome",
+              "key"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "subscription.state"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "suspended",
+                  "cancelled"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "revision",
+              "status"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "budget.set"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "budgetMinor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "type",
+              "revision",
+              "budgetMinor"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "invoice.pay"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "key"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "invoice.credit"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "amountMinor": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "key",
+              "amountMinor"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "connector.connect"
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "beauty",
+                  "website",
+                  "meta",
+                  "tiktok",
+                  "youtube",
+                  "analytics",
+                  "stripe",
+                  "farm",
+                  "custom"
+                ]
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "services",
+                    "availability",
+                    "bookings",
+                    "website",
+                    "approved-content",
+                    "attribution",
+                    "billing-preview",
+                    "authorized-qa",
+                    "contract-preview"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "type",
+              "projectId",
+              "revision",
+              "kind",
+              "capabilities"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "connector.state"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "disconnected",
+                  "expired",
+                  "connected"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "status"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "connector.sync"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "capability": {
+                "type": "string",
+                "enum": [
+                  "services",
+                  "availability",
+                  "bookings",
+                  "website",
+                  "approved-content",
+                  "attribution",
+                  "billing-preview",
+                  "authorized-qa",
+                  "contract-preview"
+                ]
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "success",
+                  "failure"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "revision",
+              "capability",
+              "outcome"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "conversion.record"
+              },
+              "connectorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "bookingId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "paid",
+                  "refunded"
+                ]
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "classification": {
+                "const": "crm-fixture"
+              }
+            },
+            "required": [
+              "type",
+              "connectorId",
+              "bookingId",
+              "kind",
+              "key",
+              "classification"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "settings.save"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "locale": {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "it",
+                  "ru",
+                  "uk",
+                  "fr",
+                  "de",
+                  "es"
+                ]
+              },
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "template",
+                  "local-preview",
+                  "cloud-preview"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "revision",
+              "locale",
+              "provider"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
