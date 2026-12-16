@@ -1,3 +1,3 @@
 # Implementation status
 
-2026-12-16 — Stage 1 Foundation completed (see [report](reports/stage-1.md)). Stage 2 Control Center implemented and verified on application/test commit a2aa281cc161e11b58db4726f3805ea76412a192: [CI run 49870841365](https://github.com/RadamirSS/Traffic_engine_front_v1/actions/runs/49870841365) succeeded (12 unit and 7 browser tests). See [Stage 2 report](reports/stage-2.md). Stage 3 Marketing Engine is next when separately requested. Stages 3–6 not started. No deployment, production backend, real providers, devices, charges or traffic generation. The showroom is browser-local only.
+Stage 1 and Stage 2 implemented and verified. Stage 3 Marketing Engine implementation candidate on feature/stage-3-marketing-engine: campaign wizard, scoped editorial workflow, local media, calendar, channels, rules and fixture analytics. Verification pending. Stages 4–6 not started. No live integrations or deployment.
