@@ -2,7 +2,7 @@ name: Foundation checks
 on:
   pull_request:
   push:
-    branches: ['main', 'feature/stage-1-foundation', 'feature/stage-2-control-center', 'feature/stage-3-marketing-engine', 'feature/stage-4-client-partner']
+    branches: ['main', 'feature/stage-1-foundation', 'feature/stage-2-control-center', 'feature/stage-3-marketing-engine', 'feature/stage-4-client-partner', 'feature/stage-5-billing-integrations']
 permissions:
   contents: read
 jobs:

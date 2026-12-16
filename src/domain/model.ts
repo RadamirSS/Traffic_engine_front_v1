@@ -2,6 +2,7 @@ import {z} from "zod";
 import {controlSchema,targetSchema} from "./control";
 import {marketingSchema} from "./marketing";
 import {clientSchema} from "./client";
+import {billingSchema} from "./billing";
 export const roles=["admin","operator","editor","finance","clientOwner","clientStaff","agencyOwner","analyst"] as const;
 export type Role=typeof roles[number];
 export type Workspace="admin"|"client"|"partner";
@@ -12,7 +13,7 @@ export const projectSchema=z.object({id,tenantId:id,name:z.string().trim().min(2
 export const personaSchema=z.object({id,role:z.enum(roles),name:z.string(),tenantIds:z.array(id)});
 export const eventSchema=z.object({id,tenantId:id,projectId:id,classification:z.enum(["marketing","synthetic"]),visits:z.number().int().nonnegative(),conversions:z.number().int().nonnegative(),revenueMinor:z.number().int().nonnegative(),day:z.string()});
 export const auditSchema=z.object({id,tenantId:id,actor:id,projectId:z.string(),action:z.string(),entityId:z.string().optional(),at:z.string().datetime()});
-export const stateSchema=z.object({schemaVersion:z.literal(4),revision:z.number().int().nonnegative(),tenants:z.array(tenantSchema),projects:z.array(projectSchema),personas:z.array(personaSchema),events:z.array(eventSchema),audit:z.array(auditSchema),control:controlSchema,marketing:marketingSchema,client:clientSchema});
+export const stateSchema=z.object({schemaVersion:z.literal(5),revision:z.number().int().nonnegative(),tenants:z.array(tenantSchema),projects:z.array(projectSchema),personas:z.array(personaSchema),events:z.array(eventSchema),audit:z.array(auditSchema),control:controlSchema,marketing:marketingSchema,client:clientSchema,billing:billingSchema});
 export type State=z.infer<typeof stateSchema>; export type Project=z.infer<typeof projectSchema>; export type Persona=z.infer<typeof personaSchema>;
 export type Context={personaId:string;tenantId:string};
 export type ErrorCode="FORBIDDEN"|"NOT_FOUND"|"VALIDATION"|"CONFLICT"|"UNAVAILABLE"|"INVALID_TARGET"|"LIMIT_EXCEEDED"|"UNAPPROVED"|"BUDGET_EXHAUSTED";
