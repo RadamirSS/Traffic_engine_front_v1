@@ -7,7 +7,7 @@ export const studioPages:Page[]=["overview","campaigns","content","calendar","me
 export const roots:Record<AppId,string>={business:"/client",studio:"/studio",agency:"/partner",control:"/admin"};
 export const apps:AppId[]=["business","studio","agency","control"];
 export const appRoles:Record<AppId,Role[]>={business:["clientOwner","clientStaff"],studio:["admin","operator","editor","analyst"],agency:["agencyOwner"],control:["admin","operator","finance","analyst"]};
-export function appFor(root:string,page:Page,role?:Role):AppId {if(root==="client")return "business";if(root==="partner")return "agency";if(root==="studio"||root==="admin"&&page!=="overview"&&studioPages.includes(page)||root==="admin"&&(role==="editor"||role==="analyst")&&page==="overview")return "studio";return "control";}
+export function appFor(root:string,page:Page,role?:Role):AppId {if(root==="client")return "business";if(root==="partner")return "agency";if(root==="studio"||root==="admin"&&page!=="overview"&&studioPages.includes(page)||root==="admin"&&role==="editor"&&page==="overview")return "studio";return "control";}
 export function pageAllowed(role:Role,app:AppId,page:Page):boolean{
  if(!appRoles[app].includes(role))return false;
  if(app==="business")return legacyRoutes.client.includes(page)&&(role==="clientOwner"||!["onboarding","billing"].includes(page));
