@@ -106,3 +106,6 @@ All command successes return {ok:true,data:"entity-id"}; expected failures retur
 - Future production: auth, signed provider/webhook events, secure secrets, durable idempotency/transaction isolation, audit, reconciliation, time-based renewal, accurate tax/accounting, consent and data minimization, real API schema coverage and contract validation, monitoring, data export/erasure. Preserve CRM data when marketing entitlement is stopped.
 
 See [OpenAPI draft](../contracts/openapi.json), [Master Development Plan](MASTER_DEVELOPMENT_PLAN.md), [billing model](BILLING.md), [domain contracts](CONTRACTS.md).
+
+## Stage 7 UI-only operations and read projections
+Application selection, role-filtered navigation, help search, context selection, mobile menu and next-step links are local UI actions. Scoped attention is a read-only projection of existing authorized state; production implementation needs a server-derived scoped task read model. ClientView.projectCounts is a scoped read projection; no new mutation or OpenAPI command discriminator. See UX_ARCHITECTURE.md. Existing 66 commands unchanged.

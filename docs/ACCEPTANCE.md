@@ -25,4 +25,11 @@
 | R04 | No real provider/device/payment/network execution, no secrets or real PII | 6 |
 | R05 | Exact commit, test logs, screenshots, known defects, rollback and handover | 6 |
 
+| UX01 | Four app entries, canonical/legacy route registry and role-aware menus | 7 |
+| UX02 | One authorized project context across screens, reload and tenant change | 7 |
+| UX03 | Scoped attention and searchable help with functioning permitted links | 7 |
+| UX04 | Shared design system, mobile bottom navigation, viewport and locale checks | 7 |
+| UX05 | All existing workflow/contract regressions, no network side effects | 7 |
+| UX06 | Exact implementation evidence, design review and product-owner sign-off | 7 |
+
 Every stage reruns relevant prior gates. Test failure is recorded as failure; unexecuted tests marked not run. Include error/empty/loading states and invalid actions. Browser test fixture uses stable clock and reset between journeys. Test synthetic/marketing separation at report, export and ledger layers. Release requires no unresolved critical/high defects and owner review. Vercel preview only when requested, verify exact deployment SHA and anonymous routes, no production readiness claim. Backend handover lists every endpoint, role, entity, validation, event, failure and remaining production requirement.

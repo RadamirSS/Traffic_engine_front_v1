@@ -61,3 +61,6 @@ See [prioritized backlog](BACKEND_BACKLOG.md). Build in isolated staging with fi
 ## Release evidence and owner sign-off
 
 Use the stage reports and exact GitHub Actions run to reproduce the current showroom. Owner review remains separate from automated verification; confirm brand, contact channel, prices, feature priorities and target pilot. Only after owner approval should the backend team finalize API and migration plans. Public contact is not configured; local brief copy is not a lead submission.
+
+## Stage 7 update
+The new product structure is documented in UX_ARCHITECTURE.md and DESIGN_SYSTEM_V2.md. Four app shells, not four backend services. Preserve authorized tenant/project scope and add server-derived attention and project counters when replacing demo reads. No new mutation contract or database schema. Owner UX approval and Stage 8–9 refinement remain before final handover.

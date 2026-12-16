@@ -65,3 +65,6 @@ B: salon imports mock Beauty CRM services/availability, requests promotion, paus
 C: agency switches explicitly granted clients, exports scoped report, loses access after grant revoked.
 D: operator runs authorized mobile QA fixture, sees simulated failure, retries, stops and verifies separate report.
 E: finance upgrades plan, simulates failed renewal, reconciles duplicate event and reviews invoice.
+
+## Stage 7 presentation update
+The four application surfaces and all legacy/canonical route mappings are documented in [UX architecture v2](UX_ARCHITECTURE.md). Existing function requirements above remain; grouped navigation and role-level page availability are defined in app-navigation.ts. The /demo route now prioritizes application selection; advanced roles and guided walkthroughs are retained. The next stages deepen the object-centered workflows rather than expanding public live services.
