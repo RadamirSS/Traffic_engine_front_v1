@@ -30,7 +30,9 @@ export function WorkspaceApp(){
  const tr=(key:Message)=>t(locale,key);
  const pathname=usePathname(),router=useRouter();
  const [people,setPeople]=useState<Persona[]>([]),[businesses,setBusinesses]=useState<State["tenants"]>([]),[view,setView]=useState<View|null>(null),[error,setError]=useState<ErrorCode|null>(null),[notice,setNotice]=useState(false),[busy,setBusy]=useState(true),[confirm,setConfirm]=useState(false),[drawer,setDrawer]=useState(false),[epoch,setEpoch]=useState(0);
- const [guide,setGuide]=useState<{id:JourneyId;step:number}|null>(null);
+ const [guide,setGuideState]=useState<{id:JourneyId;step:number}|null>(null);
+ function setGuide(value:{id:JourneyId;step:number}|null){setGuideState(value);try{if(value)sessionStorage.setItem("te:v1:guide",JSON.stringify(value));else sessionStorage.removeItem("te:v1:guide");}catch{}}
+ useEffect(()=>{try{const raw=sessionStorage.getItem("te:v1:guide");if(raw){const value=JSON.parse(raw),j=journeys.find(x=>x.id===value.id);if(j&&Number.isInteger(value.step)&&value.step>=0&&value.step<j.steps.length)setGuideState(value);}}catch{}},[]);
  const parts=pathname.split("/").filter(Boolean),workspace=parts[0] as Workspace,inside=Object.hasOwn(nav,workspace),page=(parts[1]??"overview") as Message;
  const billingPage=(workspace==="admin"&&billingPages.includes(page))||(workspace==="client"&&["billing","integrations"].includes(page));
  const marketingPage=(workspace==="admin"||workspace==="client")&&marketingPages.includes(page);
