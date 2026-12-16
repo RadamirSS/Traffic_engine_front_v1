@@ -1,3 +1,3 @@
 # Implementation status
 
-2026-12-16 — Stages 1–4 verified and merged. Stage 5 Billing & Integrations implemented and verified on application/test commit 34a86df11b063f30e523476c1d6118c88f425bb3. [CI run 49886773732](https://github.com/RadamirSS/Traffic_engine_front_v1/actions/runs/49886773732) succeeded (27 unit and 13 Chromium tests). See [Stage 5 report](reports/stage-5.md), [OpenAPI draft](../contracts/openapi.json) and [action inventory](ACTION_INVENTORY.md). Stage 6 Commercial Release is next when separately requested. No live integrations, actual publications, traffic generation, production backend, payments or deployment. Local fictional showroom only.
+Stages 1–5 verified and merged. Stage 6 commercial showroom implementation candidate, pending final CI and owner review. No live services or deployment.
