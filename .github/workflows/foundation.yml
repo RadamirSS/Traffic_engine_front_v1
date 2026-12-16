@@ -2,33 +2,22 @@ name: Foundation checks
 on:
   pull_request:
   push:
-    branches: ['feature/stage-1-foundation']
+    branches: ['main', 'feature/stage-1-foundation']
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
-      - name: Install dependencies
-        run: |
-          if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install --no-frozen-lockfile; fi
-      - name: Commit generated lockfile once on foundation branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/stage-1-foundation'
-        run: |
-          if ! git ls-files --error-unmatch pnpm-lock.yaml >/dev/null 2>&1; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -- pnpm-lock.yaml
-            git commit -m "build: pin resolved foundation dependencies"
-            git push origin HEAD:refs/heads/feature/stage-1-foundation
-          fi
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
@@ -40,6 +29,5 @@ jobs:
         with:
           name: foundation-evidence
           path: |
-            pnpm-lock.yaml
             playwright-report/
             test-results/
