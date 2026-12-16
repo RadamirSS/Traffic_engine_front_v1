@@ -1,6 +1,7 @@
 import {clock, type State} from "../domain/model";
+import {seedControl} from "../domain/control";
 export function seed():State {return {
- schemaVersion:1,revision:0,
+ schemaVersion:2,revision:0,control:seedControl(),
  tenants:[{id:"internal",name:"Traffic Engine Studio",kind:"internal"},{id:"master",name:"Atelier Lashes",kind:"client"},{id:"salon",name:"Studio Milano",kind:"client"},{id:"agency",name:"North Agency",kind:"agency"}],
  projects:[{id:"p-internal",tenantId:"internal",name:"Traffic Engine Website",vertical:"internal",revision:0,updatedAt:clock},{id:"p-master",tenantId:"master",name:"Atelier Lashes",vertical:"beauty",revision:0,updatedAt:clock},{id:"p-salon",tenantId:"salon",name:"Studio Milano",vertical:"beauty",revision:0,updatedAt:clock}],
  personas:[{id:"admin",role:"admin",name:"Platform admin",tenantIds:[]},{id:"operator",role:"operator",name:"Operator",tenantIds:["master","salon"]},{id:"editor",role:"editor",name:"Editor",tenantIds:["master"]},{id:"finance",role:"finance",name:"Finance",tenantIds:["salon"]},{id:"master",role:"clientOwner",name:"Master owner",tenantIds:["master"]},{id:"salon",role:"clientOwner",name:"Salon owner",tenantIds:["salon"]},{id:"staff",role:"clientStaff",name:"Salon staff",tenantIds:["salon"]},{id:"agency",role:"agencyOwner",name:"Agency owner",tenantIds:["master"]},{id:"analyst",role:"analyst",name:"Analyst",tenantIds:["salon"]}],
