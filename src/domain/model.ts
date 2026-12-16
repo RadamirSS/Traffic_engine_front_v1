@@ -9,7 +9,7 @@ export const tenantSchema=z.object({id,name:z.string().min(1),kind:z.enum(["inte
 export const projectSchema=z.object({id,tenantId:id,name:z.string().trim().min(2).max(80),vertical:z.enum(["beauty","automotive","property","internal"]),revision:z.number().int().nonnegative(),updatedAt:z.string().datetime(),status:z.enum(["active","archived"]).optional(),goal:z.enum(["traffic","booking","lead","sale"]).optional(),locale:z.enum(["en","it","ru","uk","fr","de","es"]).optional(),target:targetSchema.optional()});
 export const personaSchema=z.object({id,role:z.enum(roles),name:z.string(),tenantIds:z.array(id)});
 export const eventSchema=z.object({id,tenantId:id,projectId:id,classification:z.enum(["marketing","synthetic"]),visits:z.number().int().nonnegative(),conversions:z.number().int().nonnegative(),revenueMinor:z.number().int().nonnegative(),day:z.string()});
-export const auditSchema=z.object({id,tenantId:id,actor:id,projectId:id,action:z.string(),entityId:z.string().optional(),at:z.string().datetime()});
+export const auditSchema=z.object({id,tenantId:id,actor:id,projectId:z.string(),action:z.string(),entityId:z.string().optional(),at:z.string().datetime()});
 export const stateSchema=z.object({schemaVersion:z.literal(2),revision:z.number().int().nonnegative(),tenants:z.array(tenantSchema),projects:z.array(projectSchema),personas:z.array(personaSchema),events:z.array(eventSchema),audit:z.array(auditSchema),control:controlSchema});
 export type State=z.infer<typeof stateSchema>; export type Project=z.infer<typeof projectSchema>; export type Persona=z.infer<typeof personaSchema>;
 export type Context={personaId:string;tenantId:string};

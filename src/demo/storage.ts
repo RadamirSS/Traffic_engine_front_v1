@@ -3,7 +3,7 @@ import {seed} from "./seed";
 import {seedControl} from "../domain/control";
 const DB="traffic-engine-v1", STORE="domain", KEY="state";
 export interface Storage {read():Promise<State>; mutate<T>(fn:(state:State)=>{state:State;result:T}):Promise<T>;}
-export class MemoryStorage implements Storage {private value=seed(); async read(){return structuredClone(this.value);} async mutate<T>(fn:(state:State)=>{state:State;result:T}){const next=fn(structuredClone(this.value));this.value=structuredClone(next.state);return next.result;}}
+export class MemoryStorage implements Storage {private value=seed(); async read(){return structuredClone(this.value);} async mutate<T>(fn:(state:State)=>{state:State;result:T}){const next=fn(structuredClone(this.value));this.value=structuredClone(stateSchema.parse(next.state));return next.result;}}
 function open():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{req.result.createObjectStore(STORE);req.result.createObjectStore("assets");};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error("blocked"));});}
 function decode(value:unknown):State{if(value===undefined)return seed();if(typeof value==="object"&&value!==null&&"schemaVersion" in value&&value.schemaVersion===1)return stateSchema.parse({...value,schemaVersion:2,control:seedControl()});return stateSchema.parse(value);}
 export class BrowserStorage implements Storage {
