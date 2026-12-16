@@ -6,7 +6,7 @@ export const formats=["post","story","video","article"] as const;
 export const templates=["service","offer","educational"] as const;
 const id=z.string().min(1),rev=z.number().int().nonnegative(),money=z.number().int().min(0).max(10000000),date=z.string().regex(/^\d{4}-\d{2}-\d{2}$/),name=z.string().trim().min(2).max(100);
 const scope={id,tenantId:id,projectId:id,revision:rev};
-export const offerSchema=z.object({...scope,name,priceMinor:money,available:z.boolean()});
+export const offerSchema=z.object({...scope,name,priceMinor:money.max(1000000),available:z.boolean()});
 export const destinationSchema=z.object({...scope,domain:z.string().regex(/^[a-z0-9-]+\.invalid$/),verified:z.boolean()});
 export const channelSchema=z.object({...scope,kind:z.enum(channels),name,authorized:z.boolean()});
 export const campaignFields=z.object({name,goal:z.enum(goals),offerId:id,destinationId:id,channelIds:z.array(id).min(1).max(5),audience:z.string().trim().min(2).max(120),locale:z.enum(languages),start:date,end:date,budgetMinor:money,mode:z.enum(["manual","review","preapproved"])});
@@ -16,16 +16,18 @@ export const contentSchema=z.object({...scope,campaignId:id,title:name,body:z.st
 export const placementSchema=z.object({...scope,campaignId:id,contentId:id,contentRevision:rev,channelId:id,date,costMinor:money,status:z.enum(["scheduled","delivered","cancelled","failed"])});
 export const outcomeSchema=z.object({...scope,campaignId:id,placementId:id,channelId:id,day:date,classification:z.literal("marketing"),visits:rev,conversions:rev,revenueMinor:money,costMinor:money});
 export const ruleSchema=z.object({...scope,campaignId:id,trigger:z.enum(["offerUnavailable","budgetReached"]),enabled:z.boolean(),action:z.literal("pause")});
-export const marketingSchema=z.object({offers:z.array(offerSchema),destinations:z.array(destinationSchema),channels:z.array(channelSchema),campaigns:z.array(campaignSchema),assets:z.array(assetSchema),content:z.array(contentSchema),placements:z.array(placementSchema),outcomes:z.array(outcomeSchema),rules:z.array(ruleSchema)});
+export const brandSchema=z.object({...scope,name,color:z.string().regex(/^#[0-9a-fA-F]{6}$/)});
+export const marketingSchema=z.object({brands:z.array(brandSchema).default([]),offers:z.array(offerSchema),destinations:z.array(destinationSchema),channels:z.array(channelSchema),campaigns:z.array(campaignSchema),assets:z.array(assetSchema),content:z.array(contentSchema),placements:z.array(placementSchema),outcomes:z.array(outcomeSchema),rules:z.array(ruleSchema)});
 export type Marketing=z.infer<typeof marketingSchema>;
 export type Campaign=z.infer<typeof campaignSchema>;
 export type CampaignFields=z.infer<typeof campaignFields>;
 export type Content=z.infer<typeof contentSchema>;
 export type Placement=z.infer<typeof placementSchema>;
 export const deliveryCost=500;
-export function seedMarketing():Marketing{return {offers:[],destinations:[],channels:[],campaigns:[],assets:[],content:[],placements:[],outcomes:[],rules:[]};}
+export function seedMarketing():Marketing{return {brands:[],offers:[],destinations:[],channels:[],campaigns:[],assets:[],content:[],placements:[],outcomes:[],rules:[]};}
 export const marketingCommand=z.discriminatedUnion("type",[
  z.object({type:z.literal("project.setup"),projectId:id,revision:rev}),
+ z.object({type:z.literal("brand.save"),projectId:id,revision:rev,name,color:brandSchema.shape.color}),
  z.object({type:z.literal("offer.update"),id,revision:rev,priceMinor:money,available:z.boolean()}),
  z.object({type:z.literal("destination.verify"),id,revision:rev,verified:z.boolean()}),
  z.object({type:z.literal("channel.authorize"),id,revision:rev,authorized:z.boolean()}),
