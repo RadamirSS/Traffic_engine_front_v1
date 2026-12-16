@@ -1,22 +1,21 @@
-# Traffic Engine v1
+# Traffic Engine v1 — commercial frontend showroom
 
-Standalone frontend-first marketing and authorized mobile QA platform. Beauty CRM is the first planned integration; the business website is the conversion destination. Stage 1 provides the interactive foundation and shared local demo state; later feature modules are explicitly reserved.
+Standalone website marketing operations, content, campaign control, CRM fixtures, billing and authorized sandbox QA. This is a browser-local demonstration for product review and backend planning, **not a live marketing, payment or device service**.
 
 ## Start here
-1. [Master Development Plan](docs/MASTER_DEVELOPMENT_PLAN.md)
-2. [Product specification](docs/PRODUCT_SPEC.md)
-3. [Frontend architecture](docs/FRONTEND_ARCHITECTURE.md)
-4. [Domain and API contracts](docs/CONTRACTS.md)
-5. [Billing](docs/BILLING.md)
-6. [Acceptance](docs/ACCEPTANCE.md)
-7. [Implementation status](docs/STATUS.md)
-8. [Agent instructions](AGENTS.md)
+- [Master Development Plan](docs/MASTER_DEVELOPMENT_PLAN.md)
+- [Product specification](docs/PRODUCT_SPEC.md)
+- [Implementation status](docs/STATUS.md)
+- [Stage 6 release report](docs/reports/stage-6.md)
+- [Backend handover](docs/BACKEND_HANDOVER.md)
+- [Backend implementation backlog](docs/BACKEND_BACKLOG.md)
+- [Action inventory](docs/ACTION_INVENTORY.md)
+- [OpenAPI draft](contracts/openapi.json)
+- [Acceptance gates](docs/ACCEPTANCE.md)
+- [Repository instructions](AGENTS.md)
 
-Stage 1 acceptance is tracked in [the stage report](docs/reports/stage-1.md). No production backend, real providers, devices, charges or traffic generation are enabled. All future showroom metrics must be fictional and clearly labeled. Synthetic testing is isolated from marketing metrics and billing.
-
-## Run locally
-
-Requires Node 22.16.0 and pnpm 10.11.0.
+## Local run
+Node 22.16.0 and pnpm 10.11.0.
 
 ```bash
 corepack enable
@@ -24,4 +23,16 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open http://localhost:3000 and choose a fictional persona. For checks: pnpm lint, pnpm typecheck, pnpm test, pnpm build, pnpm exec playwright install chromium, pnpm test:e2e. Stage 1 is browser-local only; no real authentication or remote persistence. Reset clears demo domain fixtures; language/theme preferences remain.
+Open http://localhost:3000. Browse the public product pages, pricing or five guided demo journeys. Select a fictional role from the home or demo page. Guided steps navigate between existing interfaces; they do not automatically execute mutations. The demo reset requires confirmation and restores only local domain data and guided/quote session state. Locale and theme remain. No actual provider calls, credentials or customer information should be entered.
+
+## Verify
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm exec playwright install --with-deps chromium
+pnpm test:e2e
+```
+
+Review the CI evidence and release report for exact results. Browser-local authorization is a UX fixture, not a production security boundary. Prices and outcomes are illustrative. No live services or deployment are implied by a successful build.
