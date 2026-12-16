@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState,useCallback,type ReactNode} from "react";
+import {useEffect,useState,useCallback,useId,cloneElement,type ReactElement} from "react";
 import Link from "next/link";
 import {Card,Status,DataTable,ConfirmDialog} from "../../components/ui";
 import {ControlAdapter,type ControlView} from "../../demo/control-adapter";
@@ -16,7 +16,7 @@ type Props={persona:string;locale:Locale;page:string;epoch:number;onChange:()=>P
 type Edit={kind:"tenant";item?:Tenant}|{kind:"project";item?:Project};
 const operational=["devices","jobs","qa","monitoring"];
 export const controlPages=["customers","projects","devices","jobs","qa","monitoring","security"];
-function Label({name,children}:{name:string;children:ReactNode}){return <label className="control-field"><span>{name}</span>{children}</label>;}
+function Label({name,children}:{name:string;children:ReactElement<{id?:string;"aria-label"?:string}>}){const id=useId();return <div className="control-field"><label htmlFor={id}>{name}</label>{cloneElement(children,{id,"aria-label":name})}</div>;}
 function Pill({text,kind="neutral"}:{text:string;kind?:string}){return <span className={"control-pill "+kind}>{text}</span>;}
 export function ControlCenter({persona,locale,page,epoch,onChange}:Props){
  const c=(k:ControlMessage)=>ct(locale,k), tr=(k:Parameters<typeof t>[1])=>t(locale,k);
