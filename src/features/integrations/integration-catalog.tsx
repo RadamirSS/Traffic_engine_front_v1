@@ -5,7 +5,7 @@ import type {BillingView} from "../../demo/billing-adapter";
 import {connectorCatalog,connectorIds,type Capability,type Connector,type ConnectorKind,type Billing} from "../../domain/billing";
 import {bt,type BillingMessage} from "../../i18n/billing";
 import {t,money,languageNames,locales,type Locale} from "../../i18n/messages";
-import {Field,requestKey,type Run,type Tr} from "../billing/billing-workspace";
+import {Field,requestKey,type Run,type Tr} from "../billing/shared";
 const names:Record<ConnectorKind,string>={beauty:"Beauty CRM",website:"Website",meta:"Meta",tiktok:"TikTok",youtube:"YouTube",analytics:"Google Analytics",stripe:"Stripe",farm:"PC Dock / HW-Farm",custom:"Custom API"};
 export function IntegrationCatalog({data,locale,busy,run}:{data:BillingView;locale:Locale;busy:boolean;run:Run}){
  const tr:Tr=k=>bt(locale,k),[projectId,setProjectId]=useState(""),project=data.projects.find(x=>x.id===projectId)??data.projects[0],pid=project?.id??"",records=data.connectors.filter(x=>x.projectId===pid),beauty=records.find(x=>x.kind==="beauty"),bookings=data.bookings.filter(x=>x.projectId===pid&&["paid","refunded"].includes(x.status)),events=data.conversions.filter(x=>x.projectId===pid);
