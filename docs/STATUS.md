@@ -1,3 +1,3 @@
 # Implementation status
 
-2026-12-16 — Stages 1–3 verified and merged. Stage 4 Client & Partner Workspace implemented and verified on application/test commit 80237cbe4f85e34106b79aecbdcc03a109b73e81. [CI run 49881963815](https://github.com/RadamirSS/Traffic_engine_front_v1/actions/runs/49881963815) succeeded (21 unit and 11 Chromium tests). See [Stage 4 report](reports/stage-4.md). Stage 5 Billing & Integrations is next when separately requested. Stages 5–6 not started. No live integrations, actual publications, traffic generation, production backend, payments or deployment. Local fictional showroom only.
+Stages 1–4 verified and merged. Stage 5 Billing & Integrations implementation candidate: versioned tariffs, entitlements, local billing ledger, subscriptions, connector catalog, fixture events and backend contract. Verification pending. Stage 6 not started. No live integrations, actual charges, production backend or deployment.
