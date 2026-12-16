@@ -11,7 +11,7 @@ import {Field,cents,requestKey,type Run,type Tr} from "./shared";
 import {IntegrationCatalog,PlatformSettings} from "../integrations/integration-catalog";
 const api=new BillingAdapter(new BrowserStorage());
 export const billingPages=["finance","plans","subscriptions","billing","integrations","ai","settings"];
-export function BillingWorkspace({persona,tenant,locale,page,epoch,onChange}:{persona:string;tenant:string;locale:Locale;page:string;epoch:number;onChange:()=>Promise<void>}){
+export function BillingWorkspace({persona,tenant,projectId,locale,page,epoch,onChange}:{persona:string;tenant:string;projectId:string;locale:Locale;page:string;epoch:number;onChange:()=>Promise<void>}){
  const tr:Tr=k=>bt(locale,k),[data,setData]=useState<BillingView|null>(null),[error,setError]=useState<ErrorCode|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState(false),[reload,setReload]=useState(0),[confirm,setConfirm]=useState<BillingCommand|null>(null);
  useEffect(()=>{let mounted=true;api.view({personaId:persona,tenantId:tenant}).then(r=>{if(!mounted)return;if(r.ok){setData(r.data);setError(null);}else{setData(null);setError(r.code);}});return()=>{mounted=false;};},[persona,tenant,epoch,reload]);
  const run=useCallback<Run>(async cmd=>{setBusy(true);setError(null);setNotice(false);const result=await api.execute({personaId:persona,tenantId:tenant},cmd);if(result.ok){const fresh=await api.view({personaId:persona,tenantId:tenant});if(fresh.ok)setData(fresh.data);else{setData(null);setError(fresh.code);}setNotice(true);await onChange();}else setError(result.code);setBusy(false);return result.ok;},[persona,tenant,onChange]);
@@ -27,7 +27,7 @@ export function BillingWorkspace({persona,tenant,locale,page,epoch,onChange}:{pe
  <Card><h2>{tr("usage")}</h2><div className="billing-usage">{(["projects","campaigns","materials"] as const).map(x=>{const cap=plan&&sub?limits(plan,sub.extras)[x]:undefined;return <div key={x}><div className="control-heading"><span>{tr(x)}</span><strong>{data.usage[x]} / {cap??"—"}</strong></div>{cap!==undefined&&<progress value={Math.min(data.usage[x],cap)} max={cap}/>}</div>;})}</div><div className="control-metrics">{[[tr("allocated"),data.usage.allocated],[tr("reserved"),data.usage.reserved],[tr("spent"),data.usage.spent],[tr("remaining"),sub?sub.budgetMinor-data.usage.allocated:0]].map(([k,v])=><div key={k}><small>{k}</small><strong>{money(locale,Number(v))}</strong></div>)}</div>{sub&&sub.status!=="cancelled"&&<BudgetForm key={sub.revision} sub={sub} locale={locale} busy={busy} run={run}/>}</Card></>}
  <InvoicePanel data={data} locale={locale} busy={busy} canBill={canBill} finance={finance} run={run}/>
  </>)}
- {page==="integrations"&&<IntegrationCatalog data={data} locale={locale} busy={busy} run={run}/>}
+ {page==="integrations"&&<IntegrationCatalog projectId={projectId} data={data} locale={locale} busy={busy} run={run}/>}
  {(page==="settings"||page==="ai")&&<PlatformSettings key={data.settings.revision} data={data} locale={locale} page={page} busy={busy} run={run}/>}
  {confirm&&<ConfirmDialog title={tr("confirmAction")} confirm={t(locale,"confirm")} cancel={t(locale,"cancel")} onConfirm={()=>{const cmd=confirm;setConfirm(null);void run(cmd);}} onCancel={()=>setConfirm(null)}/>}
  </section>;

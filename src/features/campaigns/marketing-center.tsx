@@ -11,7 +11,7 @@ import {ct} from "../../i18n/control";
 import {t,money,languageNames,type Locale} from "../../i18n/messages";
 const api=new MarketingAdapter(new BrowserStorage());
 export const marketingPages=["campaigns","content","assets","calendar","media","sources","automation","analytics"];
-type Props={persona:string;tenant:string;locale:Locale;page:string;workspace:string;epoch:number;onChange:()=>Promise<void>};
+type Props={persona:string;tenant:string;projectId:string;locale:Locale;page:string;workspace:string;epoch:number;onChange:()=>Promise<void>};
 type Run=(cmd:MarketingCommand)=>Promise<boolean>;
 type Tr=(key:MarketingMessage)=>string;
 function Field({name,children}:{name:string;children:ReactElement<{id?:string;"aria-label"?:string}>}){const id=useId();return <div className="control-field"><label htmlFor={id}>{name}</label>{cloneElement(children,{id,"aria-label":name})}</div>;}
@@ -24,21 +24,21 @@ const campaignName=(m:Marketing,id:string)=>m.campaigns.find(c=>c.id===id)?.name
 const budgetReserved=(m:Marketing,id:string)=>m.placements.filter(x=>x.campaignId===id&&x.status==="scheduled").reduce((a,x)=>a+x.costMinor,0);
 function cents(value:string){return Math.round(Number(value)*100);}
 function downloadCsv(rows:string[][]){const csv=rows.map(row=>row.map(cell=>'"'+(/^[=+@-]/.test(cell)?"'":"")+cell.replaceAll('"','""')+'"').join(",")).join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="traffic-engine-marketing-demo.csv";a.click();URL.revokeObjectURL(url);}
-export function MarketingCenter({persona,tenant,locale,page,workspace,epoch,onChange}:Props){
+export function MarketingCenter({persona,tenant,projectId,locale,page,workspace,epoch,onChange}:Props){
  const tr:Tr=k=>mt(locale,k),common=(k:Parameters<typeof t>[1])=>t(locale,k);
- const [data,setData]=useState<MarketingView|null>(null),[error,setError]=useState<ErrorCode|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState(false),[projectId,setProjectId]=useState(""),[edit,setEdit]=useState<Campaign|"new"|null>(null),[detail,setDetail]=useState(""),[status,setStatus]=useState("all"),[query,setQuery]=useState(""),[confirm,setConfirm]=useState<MarketingCommand|null>(null);
+ const [data,setData]=useState<MarketingView|null>(null),[error,setError]=useState<ErrorCode|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState(false),[edit,setEdit]=useState<Campaign|"new"|null>(null),[detail,setDetail]=useState(""),[status,setStatus]=useState("all"),[query,setQuery]=useState(""),[confirm,setConfirm]=useState<MarketingCommand|null>(null);
  const [localEpoch,setLocalEpoch]=useState(0);
  useEffect(()=>{let mounted=true;api.view({personaId:persona,tenantId:tenant}).then(r=>{if(!mounted)return;if(r.ok){setData(r.data);setError(null);}else{setData(null);setError(r.code);}});return()=>{mounted=false;};},[persona,tenant,epoch,localEpoch]);
  const run=useCallback<Run>(async cmd=>{setBusy(true);setError(null);setNotice(false);const ctx:Context={personaId:persona,tenantId:tenant};const result=await api.execute(ctx,cmd);if(result.ok){const fresh=await api.view(ctx);if(fresh.ok)setData(fresh.data);else setError(fresh.code);setNotice(true);await onChange();}else setError(result.code);setBusy(false);return result.ok;},[persona,tenant,onChange]);
  if(!data)return <Status kind={error?"error":"neutral"}>{error?common(error):common("loading")}</Status>;
  const m=data.marketing,owner=["admin","clientOwner"].includes(data.role),editor=["admin","editor"].includes(data.role),operator=["admin","operator"].includes(data.role);
- const project=data.projects.find(x=>x.id===projectId)??data.projects[0],pid=project?.id??"",pCampaigns=m.campaigns.filter(x=>x.projectId===pid),pAssets=m.assets.filter(x=>x.projectId===pid),pContents=m.content.filter(x=>x.projectId===pid),pChannels=m.channels.filter(x=>x.projectId===pid),pOffers=m.offers.filter(x=>x.projectId===pid),pDest=m.destinations.filter(x=>x.projectId===pid),brand=m.brands.find(x=>x.projectId===pid);
+ const project=data.projects.find(x=>x.id===projectId),pid=project?.id??"",pCampaigns=m.campaigns.filter(x=>x.projectId===pid),pAssets=m.assets.filter(x=>x.projectId===pid),pContents=m.content.filter(x=>x.projectId===pid),pChannels=m.channels.filter(x=>x.projectId===pid),pOffers=m.offers.filter(x=>x.projectId===pid),pDest=m.destinations.filter(x=>x.projectId===pid),brand=m.brands.find(x=>x.projectId===pid);
  const configured=!!pDest.length,match=(...values:string[])=>values.join(" ").toLowerCase().includes(query.toLowerCase()),selected=pCampaigns.find(x=>x.id===detail);
  const scoped={...m,campaigns:pCampaigns,assets:pAssets,content:pContents,channels:pChannels,offers:pOffers,destinations:pDest,placements:m.placements.filter(x=>x.projectId===pid),outcomes:m.outcomes.filter(x=>x.projectId===pid),rules:m.rules.filter(x=>x.projectId===pid)};
  const empty=(n:number)=>n===0?<Status>{tr("empty")}</Status>:null;
- const projectLink="/"+workspace+"/";
+ const projectLink=workspace==="admin"?"/studio/":"/client/";
  return <section className="control-center marketing-center" aria-label={tr("engine")}>
- <Card><div className="control-heading"><div><h2>{tr("engine")}</h2><small>{tr("disclaimer")}</small></div><Field name={tr("chooseProject")}><select value={pid} onChange={e=>{setProjectId(e.target.value);setEdit(null);setDetail("");}}>{data.projects.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></Field></div><div className="actions">{["campaigns","content","calendar","automation","analytics"].map(x=><Link className="control-link" key={x} href={projectLink+x}>{common(x as Parameters<typeof t>[1])}</Link>)}{workspace==="admin"&&<><Link className="control-link" href="/admin/assets">{common("assets")}</Link><Link className="control-link" href="/admin/media">{common("media")}</Link></>}</div></Card>
+ 
  {notice&&<Status kind="success">{common("saved")}</Status>}{error&&<Status kind="error">{common(error)} <button onClick={()=>{setError(null);setLocalEpoch(x=>x+1);}}>{common("reload")}</button></Status>}
  {!project?<Status>{common("empty")}</Status>:!configured?<Card><h2>{tr("setupRequired")}</h2><p>{tr("fixed")}</p>{owner?<button className="primary" disabled={busy} onClick={()=>run({type:"project.setup",projectId:project.id,revision:project.revision})}>{tr("setup")}</button>:<Status>{common("readonly")}</Status>}</Card>:<>
  {page==="campaigns"&&<><Card><div className="control-heading"><h2>{tr("overview")}</h2>{owner&&<button className="primary" onClick={()=>setEdit("new")}>{tr("createCampaign")}</button>}</div><div className="control-metrics">{[[tr("active"),pCampaigns.filter(x=>x.status==="active").length],[tr("scheduled"),scoped.placements.filter(x=>x.status==="scheduled").length],[tr("spent"),money(locale,pCampaigns.reduce((a,x)=>a+x.spentMinor,0))],[tr("conversions"),totals(scoped.outcomes).conversions]].map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div></Card>
