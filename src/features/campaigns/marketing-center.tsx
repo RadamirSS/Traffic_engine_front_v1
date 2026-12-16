@@ -1,6 +1,5 @@
 "use client";
 import {useEffect,useState,useCallback,useId,cloneElement,type ReactElement} from "react";
-import Link from "next/link";
 import {Card,Status,DataTable,ConfirmDialog,Trend} from "../../components/ui";
 import {MarketingAdapter,type MarketingView} from "../../demo/marketing-adapter";
 import {BrowserStorage} from "../../demo/storage";
@@ -36,7 +35,6 @@ export function MarketingCenter({persona,tenant,projectId,locale,page,workspace,
  const configured=!!pDest.length,match=(...values:string[])=>values.join(" ").toLowerCase().includes(query.toLowerCase()),selected=pCampaigns.find(x=>x.id===detail);
  const scoped={...m,campaigns:pCampaigns,assets:pAssets,content:pContents,channels:pChannels,offers:pOffers,destinations:pDest,placements:m.placements.filter(x=>x.projectId===pid),outcomes:m.outcomes.filter(x=>x.projectId===pid),rules:m.rules.filter(x=>x.projectId===pid)};
  const empty=(n:number)=>n===0?<Status>{tr("empty")}</Status>:null;
- const projectLink=workspace==="admin"?"/studio/":"/client/";
  return <section className="control-center marketing-center" aria-label={tr("engine")}>
  
  {notice&&<Status kind="success">{common("saved")}</Status>}{error&&<Status kind="error">{common(error)} <button onClick={()=>{setError(null);setLocalEpoch(x=>x+1);}}>{common("reload")}</button></Status>}
