@@ -6,18 +6,23 @@ export const connectionSchema=z.object({id,tenantId:id,projectId:id,revision:rev
 export const bookingSchema=z.object({id,tenantId:id,projectId:id,campaignId:id,offerId:id,customerRef:id,revision:rev,status:z.enum(["booked","cancelled","completed","paid","refunded"]),amountMinor:money,classification:z.literal("crm-fixture"),newCustomer:z.boolean()});
 export const seatSchema=z.object({id,name,role:z.enum(["manager","editor","viewer"]),active:z.boolean(),revision:rev});
 export const requestSchema=z.object({id,tenantId:id,projectId:id,placementId:id,date:z.string(),revision:rev,status:z.enum(["pending","accepted","rejected"])});
-export const clientSchema=z.object({profiles:z.array(profileSchema),connections:z.array(connectionSchema),bookings:z.array(bookingSchema),seats:z.array(seatSchema),requests:z.array(requestSchema)});
+export const inviteSchema=z.object({id,tenantId:id,code:z.enum(["master-demo","salon-demo"]),revision:rev,status:z.enum(["pending","accepted","rejected"])});
+export const clientSchema=z.object({invites:z.array(inviteSchema).default([]),profiles:z.array(profileSchema),connections:z.array(connectionSchema),bookings:z.array(bookingSchema),seats:z.array(seatSchema),requests:z.array(requestSchema)});
 export type ClientData=z.infer<typeof clientSchema>;
 export type ProfileFields=z.infer<typeof profileFields>;
 export type Profile=z.infer<typeof profileSchema>;
 export type Booking=z.infer<typeof bookingSchema>;
 export const plans={starter:9900,business:19900,professional:39900} as const;
-export function seedClient():ClientData{return {profiles:[],connections:[],bookings:[],seats:[],requests:[]};}
+export function seedClient():ClientData{return {invites:[],profiles:[],connections:[],bookings:[],seats:[],requests:[]};}
 export const clientCommand=z.discriminatedUnion("type",[
  z.object({type:z.literal("profile.save"),projectId:id,revision:rev,fields:profileFields,domain:z.string().regex(/^[a-z0-9-]{2,60}\.invalid$/)}),
  z.object({type:z.literal("marketing.pause"),projectId:id,revision:rev,paused:z.boolean()}),
  z.object({type:z.literal("service.create"),projectId:id,revision:rev,name,priceMinor:money.max(1000000),duration:z.number().int().min(5).max(480),priority:z.number().int().min(1).max(5),available:z.boolean()}),
  z.object({type:z.literal("service.edit"),id,revision:rev,name,priceMinor:money.max(1000000),duration:z.number().int().min(5).max(480),priority:z.number().int().min(1).max(5),available:z.boolean()}),
+ z.object({type:z.literal("service.priority"),id,revision:rev,priority:z.number().int().min(1).max(5)}),
+ z.object({type:z.literal("crm.availability"),id,revision:rev,available:z.boolean()}),
+ z.object({type:z.literal("agency.request"),code:inviteSchema.shape.code,revision:rev}),
+ z.object({type:z.literal("agency.decide"),id,revision:rev,accepted:z.boolean()}),
  z.object({type:z.literal("crm.connect"),projectId:id,revision:rev,connected:z.boolean()}),
  z.object({type:z.literal("crm.import"),projectId:id,revision:rev}),
  z.object({type:z.literal("booking.create"),campaignId:id,revision:rev,customer:z.enum(["first","returning"])}),
