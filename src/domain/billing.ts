@@ -51,7 +51,7 @@ export const billingCommand=z.discriminatedUnion("type",[
  z.object({type:z.literal("connector.connect"),projectId:id,revision:rev,kind:z.enum(connectorIds),capabilities:z.array(z.enum(capabilities)).min(1).max(3)}),
  z.object({type:z.literal("connector.state"),id,revision:rev,status:z.enum(["disconnected","expired","connected"])}),
  z.object({type:z.literal("connector.sync"),id,revision:rev,capability:z.enum(capabilities),outcome:z.enum(["success","failure"])}),
- z.object({type:z.literal("conversion.record"),connectorId:id,bookingId:id,key:id,classification:z.enum(["crm-fixture","synthetic"])}),
+ z.object({type:z.literal("conversion.record"),connectorId:id,bookingId:id,kind:z.enum(["paid","refunded"]),key:id,classification:z.enum(["crm-fixture","synthetic"])}),
  z.object({type:z.literal("settings.save"),revision:rev,locale:settingsSchema.shape.locale,provider:settingsSchema.shape.provider})
 ]);
 export type BillingCommand=z.infer<typeof billingCommand>;
