@@ -33,3 +33,92 @@
 @media(max-width:520px){.app-grid{grid-template-columns:1fr;gap:12px}.app-tile{padding:19px}.app-entry-actions{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.app-center{margin:24px 0 30px}.app-inside .topcontrols{gap:5px;justify-content:flex-start}.workspace-tools{order:2;width:100%;justify-content:flex-start}.demo-role{margin-left:auto}.app-inside .topcontrols .mobile-menu{margin-left:auto}.app-inside .topcontrols .demo-role select{max-width:170px}.app-workspace .main{padding:16px 12px 102px}.app-scope{grid-template-columns:1fr 1fr;gap:8px}.app-scope label{min-width:0;font-size:12px}.app-scope select{font-size:13px;padding:8px 6px}.app-quick-actions{grid-template-columns:1fr}.app-workspace h1{font-size:29px}.app-workspace .panel{padding:15px}.app-public .top{padding:12px 14px}.app-public .show-hero{padding:18px 0 8px}.app-public .show-hero h1{font-size:clamp(32px,9vw,44px)}.app-tool-dialog{padding:16px}.page-intro{margin-bottom:12px}}
 
 @media(max-width:850px){.workspace-tools .app-context-switch{display:none}}
+
+/* Stage 8: object-first business and marketing workspaces */
+.ux-object-icon{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--accent)}
+.ux-toolbar{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0}
+.ux-toolbar .control-toolbar{margin:0;flex:1}
+.ux-toolbar>.control-field{flex:1 1 130px;min-width:0}
+.ux-segments,.ux-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:4px;border:1px solid var(--border);border-radius:11px;background:var(--bg)}
+.ux-segments button,.ux-tabs button{font-weight:550;font-size:13px;background:transparent;border:1px solid transparent;box-shadow:none;min-height:38px;padding:8px 11px;text-align:center;justify-content:center}
+.ux-segments button[aria-pressed=true],.ux-tabs button[aria-pressed=true]{background:var(--panel);border-color:var(--border);color:var(--accent);box-shadow:0 1px 3px #10233b12}
+.ux-tabs{margin:0 0 16px}.business-card .ux-tabs{margin:18px 0 0}.ux-tabs button{flex:1 1 auto}
+.ux-back{margin:0 0 14px;display:inline-flex;align-items:center;gap:8px;color:var(--muted);background:transparent}
+.campaign-card-grid,.agency-client-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:15px;margin-top:12px}
+.campaign-tile,.agency-client-card{min-width:0;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:15px;padding:18px;background:var(--panel);box-shadow:var(--app-shadow)}
+.campaign-tile h3,.agency-client-card h3{margin:10px 0 5px;font-size:19px;overflow-wrap:anywhere;letter-spacing:-.025em}
+.campaign-tile .actions,.agency-client-card .actions{margin-top:auto;padding-top:15px}
+.campaign-mini-metrics,.business-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.campaign-mini-metrics span,.business-summary span{min-width:0;background:var(--bg);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.campaign-mini-metrics strong,.business-summary strong{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.campaign-mini-metrics small,.business-summary small{font-size:12px;color:var(--muted)}
+.business-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ux-progress-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+progress{width:100%;height:8px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--border);color:var(--accent)}
+progress::-webkit-progress-bar{background:var(--border);border-radius:20px}progress::-webkit-progress-value{background:var(--accent);border-radius:20px}progress::-moz-progress-bar{background:var(--accent);border-radius:20px}
+.campaign-desk-head{border-top:4px solid var(--accent)}
+.campaign-desk-head h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.04em;margin:4px 0}
+.campaign-desk-head p{margin:5px 0;color:var(--muted)}.campaign-desk-head .control-metrics{margin:18px 0}
+.ux-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ux-detail-grid .panel{min-width:0}
+.readiness-list{display:grid;gap:9px;margin:16px 0}
+.readiness-list>div{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:14px}
+.readiness-list svg{flex-shrink:0}.readiness-list .ready-check{color:var(--accent)}
+.ux-editor-panel{border-color:var(--border);border-left:3px solid var(--accent);background:var(--panel);padding:16px;border-radius:13px;margin:12px 0}
+.ux-editor-panel .control-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+.ux-editor-panel .control-form .control-field{width:100%;min-width:0}
+.ux-editor-panel .control-form .control-field input,.ux-editor-panel .control-form .control-field select{width:100%}
+.ux-editor-panel .control-form input[type=color]{height:43px;min-width:54px}
+.ux-generator{padding:16px;background:var(--bg);border:1px solid var(--border);border-radius:12px;margin:16px 0}
+.ux-generator h3{font-size:15px;margin:0 0 8px}
+.content-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:start}
+.content-tile{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:0}
+.content-tile h3{overflow-wrap:anywhere;font-size:17px}
+.content-tile.editing{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;align-items:start}
+.content-tile.editing>.control-heading{grid-column:1/-1}
+.post-preview{border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:14px;padding:13px;margin:10px 0 14px;overflow:hidden;background:var(--bg);min-width:0}
+.post-preview-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}.post-preview-head>div{min-width:0}.post-preview-head strong{display:block;overflow-wrap:anywhere;font-size:14px}.post-preview-head small{display:block;color:var(--muted);font-size:11px}
+.post-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--accent);flex-shrink:0}
+.post-visual{display:grid;place-content:center;justify-items:center;gap:12px;aspect-ratio:4/3;background:linear-gradient(145deg,var(--soft),var(--panel));color:var(--accent);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;overflow-wrap:anywhere}
+.post-visual strong{font-size:clamp(16px,2.1vw,22px);line-height:1.25}
+.post-preview .asset-preview{width:100%;max-height:300px;object-fit:contain;background:var(--panel);border-radius:10px}
+.post-preview .content-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:13px 0;font-size:14px}
+.content-editor-fields{display:grid;gap:12px;align-items:start;min-width:0}
+.content-editor-fields input,.content-editor-fields textarea,.content-editor-fields select{width:100%}.content-editor-fields textarea{min-height:160px;resize:vertical;line-height:1.6}
+.content-tile .actions{flex-wrap:wrap}.content-tile .actions .control-field{width:100%}
+.calendar-workspace .control-heading h2{display:flex;align-items:center;gap:9px}.calendar-workspace .control-heading p{margin:6px 0;color:var(--muted);font-size:13px}
+.calendar-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.calendar-filters label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;color:var(--muted)}
+.calendar-filters input,.calendar-filters select{width:100%;min-width:0;color:var(--fg)}
+.calendar-period{font-size:19px;margin:18px 0 12px}
+.publication-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.publication-grid.day{grid-template-columns:minmax(0,1fr)}
+.calendar-cell{min-width:0;min-height:112px;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--bg);padding:6px}
+.publication-grid.month .calendar-cell{min-height:92px}.publication-grid.day .calendar-cell{min-height:72px}
+.calendar-cell.chosen{border-color:var(--accent);background:var(--soft)}
+.calendar-cell.other-month{opacity:.68}
+.calendar-day{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;padding:5px 3px;background:transparent;border:none;min-height:33px;font-size:12px;text-align:left}.calendar-day strong{font-size:17px}
+.calendar-event{display:flex;align-items:flex-start;justify-content:flex-start;gap:5px;width:100%;font-size:11px;line-height:1.3;text-align:left;overflow-wrap:anywhere;padding:7px 5px;margin:5px 0;background:var(--panel);border:1px solid var(--border);min-height:31px;border-radius:7px;color:var(--fg)}
+.calendar-event span:last-child{min-width:0}.calendar-event-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;flex:none;margin-top:4px}
+.calendar-event.failed .calendar-event-dot{background:#d94848}.calendar-event.cancelled .calendar-event-dot{background:#94a3b8}.calendar-event.delivered .calendar-event-dot{background:#2b966f}
+.calendar-event[aria-pressed=true]{border:2px solid var(--accent)}
+.calendar-schedule{padding:16px;border:1px solid var(--accent);border-radius:12px;background:var(--soft);margin-top:16px}
+.calendar-detail-head{margin:24px 0 8px}
+.workbench,.business-workbench,.business-card{border-top:4px solid var(--accent)}
+.workbench-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.workbench-links a,.workbench-campaigns a{display:flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--bg);padding:12px;border-radius:11px;min-width:0}
+.workbench-links a span,.workbench-campaigns a>div{min-width:0;flex:1}.workbench-links svg,.workbench-campaigns svg{flex:none;color:var(--accent)}
+.workbench-links a:hover,.workbench-campaigns a:hover{border-color:var(--accent)}
+.workbench-campaigns{display:grid;gap:8px;margin:12px 0}.workbench-campaigns a strong,.workbench-campaigns a small{display:block;overflow-wrap:anywhere}
+.setup-checklist .control-heading progress{max-width:180px}.setup-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.setup-step{display:flex;gap:9px;align-items:center;min-width:0;padding:13px 10px;background:var(--bg);border:1px solid var(--border);border-radius:11px;font-size:13px;line-height:1.4}
+.setup-step>svg{flex:none;color:var(--muted)}.setup-step.done>svg{color:var(--accent)}
+.setup-step>span{flex:1;min-width:0;overflow-wrap:anywhere}.setup-step a,.setup-step button{padding:3px;display:inline-grid;place-items:center;min-width:34px;min-height:34px;color:var(--accent);background:var(--panel);border:1px solid var(--border);border-radius:8px}
+.ux-draft-note{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:12px 0;background:var(--soft);padding:10px;border-radius:9px}
+.marketing-steps>span{display:flex;align-items:center;gap:7px}.marketing-steps>span.complete{color:var(--accent)}
+.agency-client-detail>.panel{background:var(--bg);border-radius:12px}
+.crm-path .setup-steps{margin-top:8px}.crm-path .control-heading p{margin-bottom:0}
+#brand-and-media{scroll-margin-top:90px}
+@media(max-width:1050px){.setup-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.business-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.ux-detail-grid,.content-tile.editing{grid-template-columns:1fr}.content-tile.editing>.control-heading{grid-column:auto}.calendar-cell{padding:3px;min-height:82px}.publication-grid.month .calendar-cell{min-height:72px}.calendar-day{flex-direction:column;gap:1px;justify-content:center}.calendar-day strong{font-size:14px}.calendar-event{padding:5px 2px;gap:3px;font-size:10px}.calendar-event-dot{width:5px;height:5px}.calendar-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-filters label:first-child{grid-column:1/-1}.publication-grid{gap:3px}.ux-tabs button{flex:1 1 100px}.ux-toolbar{align-items:stretch}.content-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
+@media(max-width:520px){.ux-editor-panel .control-form,.workbench-links,.content-card-grid{grid-template-columns:1fr}.setup-steps{grid-template-columns:1fr 1fr}.setup-step{padding:9px 7px;gap:5px;font-size:12px;align-items:flex-start}.setup-step>svg{width:17px;height:17px}.setup-step a,.setup-step button{min-width:28px;min-height:28px}.setup-checklist .control-heading progress{max-width:100%}.calendar-cell{min-height:62px;padding:2px}.publication-grid.month .calendar-cell{min-height:62px}.calendar-day{font-size:10px;min-height:30px;padding:3px 1px}.calendar-event{max-height:38px;overflow:hidden;font-size:9px;display:block;white-space:nowrap;text-overflow:ellipsis;min-height:26px}.calendar-event-dot{display:none}.calendar-workspace .ux-toolbar .actions{gap:5px}.calendar-workspace .ux-toolbar .actions button{padding:6px 8px;font-size:12px}.calendar-workspace .ux-segments{width:100%;justify-content:space-between}.calendar-workspace .ux-segments button{flex:1;font-size:12px;padding:5px 6px}.business-summary span,.campaign-mini-metrics span{padding:9px}.business-summary strong{font-size:14px}.content-tile,.campaign-tile,.agency-client-card{padding:13px}.ux-tabs button{flex:1 1 90px;padding:7px;font-size:12px}}
