@@ -7,7 +7,7 @@ import {fleetSummary,groupSummaries,testReadiness,deviceHistory,jobActivity} fro
 import {Card,Status,DataTable,ConfirmDialog} from "../../components/ui";
 import {ControlAdapter,type ControlView} from "../../demo/control-adapter";
 import {BrowserStorage} from "../../demo/storage";
-import {active,compatible,fixtures,groups,profiles,type Command,type Job} from "../../domain/control";
+import {active,fixtures,groups,profiles,type Command,type Job} from "../../domain/control";
 import type {State,Project,ErrorCode} from "../../domain/model";
 import {ct,type ControlMessage} from "../../i18n/control";
 import {t,money,locales,languageNames,type Locale} from "../../i18n/messages";
