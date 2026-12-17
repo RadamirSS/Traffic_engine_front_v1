@@ -109,3 +109,6 @@ See [OpenAPI draft](../contracts/openapi.json), [Master Development Plan](MASTER
 
 ## Stage 7 UI-only operations and read projections
 Application selection, role-filtered navigation, help search, context selection, mobile menu and next-step links are local UI actions. Scoped attention is a read-only projection of existing authorized state; production implementation needs a server-derived scoped task read model. ClientView.projectCounts is a scoped read projection; no new mutation or OpenAPI command discriminator. See UX_ARCHITECTURE.md. Existing 66 commands unchanged.
+
+## Stage 8 UI operations and read projections
+Campaign card/table toggle, detail tabs, status/format/language filters, local publication preview, calendar mode/date/placement selection, setup progress, session-local onboarding draft and agency detail/report filter are local UI operations. MarketingView.audit is an authorized active-project read projection; PartnerView.clients[].projectDetails contains scoped campaign summaries and derived counts/outcomes. No new mutation discriminator or storage schema; all existing commands retain revision/permission validation. See WORKSPACE_UX_V2.md.

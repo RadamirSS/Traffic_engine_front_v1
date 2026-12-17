@@ -63,3 +63,6 @@ The launcher displays four applications, Business offers solo and salon fixtures
 
 ## Release boundaries
 Stage 7 is shared architecture and design. Deep campaign detail, visual Content Studio, actual calendar views, enriched onboarding and agency delegation are Stage 8. Infrastructure, finance and connector redesign and PWA installation are Stage 9. Native apps and real providers excluded. Owner approval of visual design and observed user-task success are mandatory before declaring commercial UX ready.
+
+## Stage 8 object workspaces
+See [Business and Marketing workflow guide](WORKSPACE_UX_V2.md). Campaign detail is selected within the authorized project; optional campaign query identifies an existing scoped record, not authorization. Business profile tabs reuse existing forms and linked destinations. Agency details are read-only derived projections from current grants. Preserve one global project context. No new mutation grants.

@@ -64,3 +64,6 @@ Use the stage reports and exact GitHub Actions run to reproduce the current show
 
 ## Stage 7 update
 The new product structure is documented in UX_ARCHITECTURE.md and DESIGN_SYSTEM_V2.md. Four app shells, not four backend services. Preserve authorized tenant/project scope and add server-derived attention and project counters when replacing demo reads. No new mutation contract or database schema. Owner UX approval and Stage 8–9 refinement remain before final handover.
+
+## Stage 8 update
+Implement server-authorized campaign audit projections and granted agency client/project summaries alongside existing read models. Campaign query IDs are selection only; backend must validate scope. Keep marketing estimates and actual verified CRM outcomes distinct. Browser-session onboarding draft is local UI state, not a server-side draft contract. Stage 9 and independent owner acceptance remain pending before final commercial handover.

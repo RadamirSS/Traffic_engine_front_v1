@@ -32,4 +32,10 @@
 | UX05 | All existing workflow/contract regressions, no network side effects | 7 |
 | UX06 | Exact implementation evidence, design review and product-owner sign-off | 7 |
 
+| UX07 | Business dashboard, setup checklist, resumable scoped draft, profile and services | 8 |
+| UX08 | Campaign workspace with scoped content, dates, budget, outcomes and history | 8 |
+| UX09 | Content library, live local edit preview and approved publication calendar modes | 8 |
+| UX10 | Agency granted client/project details and authorized filtered report | 8 |
+| UX11 | Regression, localized copy, responsive checks and owner usability review | 8 |
+
 Every stage reruns relevant prior gates. Test failure is recorded as failure; unexecuted tests marked not run. Include error/empty/loading states and invalid actions. Browser test fixture uses stable clock and reset between journeys. Test synthetic/marketing separation at report, export and ledger layers. Release requires no unresolved critical/high defects and owner review. Vercel preview only when requested, verify exact deployment SHA and anonymous routes, no production readiness claim. Backend handover lists every endpoint, role, entity, validation, event, failure and remaining production requirement.

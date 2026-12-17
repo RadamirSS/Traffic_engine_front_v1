@@ -8,6 +8,8 @@ Standalone website marketing operations, content, campaign control, CRM fixtures
 - [Implementation status](docs/STATUS.md)
 - [Stage 7 product architecture](docs/UX_ARCHITECTURE.md)
 - [Design system v2](docs/DESIGN_SYSTEM_V2.md)
+- [Stage 8 implementation report](docs/reports/stage-8.md)
+- [Business and Marketing workflow guide](docs/WORKSPACE_UX_V2.md)
 - [Stage 7 implementation report](docs/reports/stage-7.md)
 - [Stage 6 release report](docs/reports/stage-6.md)
 - [Backend handover](docs/BACKEND_HANDOVER.md)
