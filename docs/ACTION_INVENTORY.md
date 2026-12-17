@@ -112,3 +112,6 @@ Application selection, role-filtered navigation, help search, context selection,
 
 ## Stage 8 UI operations and read projections
 Campaign card/table toggle, detail tabs, status/format/language filters, local publication preview, calendar mode/date/placement selection, setup progress, session-local onboarding draft and agency detail/report filter are local UI operations. MarketingView.audit is an authorized active-project read projection; PartnerView.clients[].projectDetails contains scoped campaign summaries and derived counts/outcomes. No new mutation discriminator or storage schema; all existing commands retain revision/permission validation. See WORKSPACE_UX_V2.md.
+
+## Stage 9 UI-only actions
+Device group/status/search filtering, device and job detail links, project/all-authorized job filters, readiness projection, finance section navigation, invoice status/search filtering, transaction read projections, connector filtering and browser preferences are local UI actions. Installation invokes browser install capability only; SW registers same-origin and caches offline notice only. Existing 66 mutation discriminators unchanged. Backend must enforce actual authorization; demo persona is not authentication.

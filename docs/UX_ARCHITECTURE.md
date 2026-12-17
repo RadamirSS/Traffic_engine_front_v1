@@ -66,3 +66,6 @@ Stage 7 is shared architecture and design. Deep campaign detail, visual Content 
 
 ## Stage 8 object workspaces
 See [Business and Marketing workflow guide](WORKSPACE_UX_V2.md). Campaign detail is selected within the authorized project; optional campaign query identifies an existing scoped record, not authorization. Business profile tabs reuse existing forms and linked destinations. Agency details are read-only derived projections from current grants. Preserve one global project context. No new mutation grants.
+
+## Stage 9 operational and release architecture
+See [release candidate guide](RELEASE_CANDIDATE_V2.md). Control operations projections use authorized ControlView and globally occupied device IDs, never expose foreign job details. QA readiness is informative; command adapters remain authoritative. Finance and connector read models stay scoped. PWA caches a single localized offline notice, never app HTML, provider requests or domain data. Installation availability varies by browser. No new mutation command or schema.

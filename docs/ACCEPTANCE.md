@@ -38,4 +38,10 @@
 | UX10 | Agency granted client/project details and authorized filtered report | 8 |
 | UX11 | Regression, localized copy, responsive checks and owner usability review | 8 |
 
+| UX12 | Role-scoped operation desk, group/device inspector, QA readiness, linked test and device history | 9 |
+| UX13 | Finance summaries, filtered invoice records, scoped ledger and connector status/history | 9 |
+| UX14 | Browser preferences separate from platform defaults, install panel, manifest/icons, network-only navigation and offline notice | 9 |
+| UX15 | All four app routes, mobile viewport, seven locale keys and theme/regression tests | 9 |
+| UX16 | Exact SHA, CI evidence, preview HTTP checks, independent task acceptance and authorized production release | 9 |
+
 Every stage reruns relevant prior gates. Test failure is recorded as failure; unexecuted tests marked not run. Include error/empty/loading states and invalid actions. Browser test fixture uses stable clock and reset between journeys. Test synthetic/marketing separation at report, export and ledger layers. Release requires no unresolved critical/high defects and owner review. Vercel preview only when requested, verify exact deployment SHA and anonymous routes, no production readiness claim. Backend handover lists every endpoint, role, entity, validation, event, failure and remaining production requirement.

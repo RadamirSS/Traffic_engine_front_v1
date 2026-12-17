@@ -14,3 +14,6 @@ Premium operational B2B UI; navy navigation #10233B, teal action #087E76, neutra
 
 ## Acceptance targets
 Public launcher and four app shells, desktop and 375/390px mobile, dark and light, search and keyboard. Preserve existing actions and mock validation, roles and isolation. Screenshots are evidence, not human sign-off. Stage 8/9 applies the system to deep object editors, calendars and finance/QA detail views.
+
+## Stage 9 components
+Operational summary metrics, group tiles, device battery/status, QA readiness steps, job activity timeline, invoice inspector, finance navigation, connector cards and preference/install panels use the same Stage 7 tokens and Stage 8 object workflow styles. Safe-area insets, minimum mobile controls and responsive panels preserve the four-app shell. Mobile overflow tested at 375px and prior 390/768/1440 checks retained. No claim of comprehensive device/accessibility certification.

@@ -67,3 +67,6 @@ The new product structure is documented in UX_ARCHITECTURE.md and DESIGN_SYSTEM_
 
 ## Stage 8 update
 Implement server-authorized campaign audit projections and granted agency client/project summaries alongside existing read models. Campaign query IDs are selection only; backend must validate scope. Keep marketing estimates and actual verified CRM outcomes distinct. Browser-session onboarding draft is local UI state, not a server-side draft contract. Stage 9 and independent owner acceptance remain pending before final commercial handover.
+
+## Stage 9 handover
+Operations readiness, group availability and device/job activity are scoped read projections. Authoritative production capacity must use actual queue/device adapter, tenant checks, durable reservation/locking, timeouts and auditable actions. Finance and connection summaries reuse existing invoice/ledger and connector contracts. Keep provider execution, secrets, payment reconciliation and production authorization server-side. PWA never caches working records and is not an offline database. See RELEASE_CANDIDATE_V2.md for exact candidate and release sequence. No live backend implementation, independent user approval or production promotion claimed.
