@@ -16,3 +16,6 @@ All mutations validated by domain policies, adapter and entitlement checks. Retu
 
 ## Verification
 pnpm lint, typecheck, test, build and test:e2e; CI on PR. Unit tests for policy/transitions/math; browser tests for journeys and locale/theme/viewport. Archive screenshots and report with exact SHA. No production claim from static preview.
+
+## Stage 7 architecture
+See [UX architecture v2](UX_ARCHITECTURE.md) and [Design System v2](DESIGN_SYSTEM_V2.md). app-navigation.ts defines the four app route/role registry. workspace.tsx resolves authorized scope once and passes projectId to the feature views. AttentionAdapter provides a read-only scoped task projection; ClientView adds projectCounts without changing schema or command contracts. The Studio shell maps to the existing internal workspace authorization. Do not introduce independent project selectors.

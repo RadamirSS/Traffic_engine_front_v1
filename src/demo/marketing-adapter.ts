@@ -4,13 +4,13 @@ import type {Storage} from "./storage";
 import {entitlement,marketingBlocked,subscriptionFor,usage,crmReady} from "../domain/billing";
 const ok=<T>(data:T):Result<T>=>({ok:true,data});
 const fail=(code:ErrorCode):Result<never>=>({ok:false,code});
-export type MarketingView={revision:number;role:Persona["role"];projects:State["projects"];marketing:Marketing};
+export type MarketingView={revision:number;role:Persona["role"];projects:State["projects"];audit:State["audit"];marketing:Marketing};
 export interface MarketingApi{view(ctx:Context):Promise<Result<MarketingView>>;execute(ctx:Context,input:unknown):Promise<Result<string>>;}
 function actor(s:State,ctx:Context){const p=s.personas.find(x=>x.id===ctx.personaId);return p&&allowedTenant(p,ctx.tenantId)&&s.tenants.some(t=>t.id===ctx.tenantId&&t.status!=="archived")?p:undefined;}
 function scoped(s:State,ctx:Context){return s.projects.filter(p=>p.tenantId===ctx.tenantId&&p.status!=="archived");}
 export class MarketingAdapter implements MarketingApi{
  constructor(private storage:Storage){}
- async view(ctx:Context):Promise<Result<MarketingView>>{try{const s=await this.storage.read(),p=actor(s,ctx);if(!p)return fail("FORBIDDEN");const projects=scoped(s,ctx),ids=new Set(projects.map(p=>p.id));const select=<T extends {tenantId:string;projectId:string}>(rows:T[])=>rows.filter(x=>x.tenantId===ctx.tenantId&&ids.has(x.projectId));const m=s.marketing;return ok({revision:s.revision,role:p.role,projects,marketing:{brands:select(m.brands),offers:select(m.offers),destinations:select(m.destinations),channels:select(m.channels),campaigns:select(m.campaigns),assets:select(m.assets),content:select(m.content),placements:select(m.placements),outcomes:select(m.outcomes),rules:select(m.rules)}});}catch{return fail("UNAVAILABLE");}}
+ async view(ctx:Context):Promise<Result<MarketingView>>{try{const s=await this.storage.read(),p=actor(s,ctx);if(!p)return fail("FORBIDDEN");const projects=scoped(s,ctx),ids=new Set(projects.map(p=>p.id));const select=<T extends {tenantId:string;projectId:string}>(rows:T[])=>rows.filter(x=>x.tenantId===ctx.tenantId&&ids.has(x.projectId));const m=s.marketing;return ok({revision:s.revision,role:p.role,projects,audit:select(s.audit),marketing:{brands:select(m.brands),offers:select(m.offers),destinations:select(m.destinations),channels:select(m.channels),campaigns:select(m.campaigns),assets:select(m.assets),content:select(m.content),placements:select(m.placements),outcomes:select(m.outcomes),rules:select(m.rules)}});}catch{return fail("UNAVAILABLE");}}
  async execute(ctx:Context,input:unknown):Promise<Result<string>>{const c=marketingCommand.safeParse(input);if(!c.success)return fail("VALIDATION");try{return await this.storage.mutate<Result<string>>(s=>apply(s,ctx,c.data));}catch{return fail("UNAVAILABLE");}}
 }
 function apply(s:State,ctx:Context,c:MarketingCommand):{state:State;result:Result<string>}{

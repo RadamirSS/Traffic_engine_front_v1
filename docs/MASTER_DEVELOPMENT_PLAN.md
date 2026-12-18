@@ -66,6 +66,17 @@ Deliver: public landing, product pages, pricing, demo journeys, mobile and seven
 Acceptance: full [release checklist](ACCEPTANCE.md), no misleading live labels, all workflows reproducible, no critical/high severity known defects, independent review by product owner. Archive screenshots, test logs, build output, commit and preview URL if deployed. No production-readiness claim.
 Non-goal: actual service delivery or live customer onboarding.
 
+### Stage 7 — Product Architecture & Design System
+Owner feedback supersedes the original presentation structure. Four applications share one state and permission model: Business App, Marketing Studio, Agency App and Control Center. See [route architecture](UX_ARCHITECTURE.md) and [design system](DESIGN_SYSTEM_V2.md).
+Deliver: new launcher and task-oriented public copy, canonical Studio routes and preserved legacy URLs, grouped role navigation, one shared authorized business/project context, responsive app shell and bottom navigation, searchable help, context instructions and scoped attention. Preserve business operations and adapters. Acceptance UX01–UX06 and all prior regressions; owner visual approval separate.
+Non-goal: deep editor/workflow redesign, new agency mutation grants, PWA installation, backend changes, live services or production deployment without approval.
+
+### Stage 8 — Business & Marketing Workspace Redesign
+Deliver: task-driven role dashboards, clearer onboarding, business/project/service details, campaign-centered workflow, visual content editor and library, day/week/month/list publishing calendar, analytics, scoped agency client views and clear CRM fixture integration journey. Preserve command validation and isolate any proposed additional domain behavior; no expanded agency writes without explicit authorized model. Use related object links and clear next steps. Test end-to-end business tasks without requiring technical menu exploration. No live services.
+
+### Stage 9 — Control Center, Mobile & Release
+Deliver: infrastructure/device/test detail, unified finance and integration center, system settings, full mobile optimization, installable PWA if supported and safe, all seven languages and two themes, user task testing, contract/handover update and verified preview/release as authorized. Do not claim production readiness, actual services or independent user approval without evidence.
+
 ## 5. Stage workflow and change control
 
 One substantial bounded branch/PR per stage (feature/stage-N-description); avoid unrelated changes and stacked branches unless documented. Before work, inspect current main, instructions and previous evidence; record base SHA, changed-file allowlist, non-goals and acceptance IDs. Plan-as-executor: implement and verify within stage scope without repetitive approval requests; only pause for missing access, destructive action or material scope change. Do not merge unrelated changes or overwrite work. Each PR includes stage report, completed/partial/missing items, exact commands and outputs, screenshots, known defects, contract changes and rollback instructions. Do not mark unexecuted tests passed. Reconcile plan with owner feedback via documented decision records.

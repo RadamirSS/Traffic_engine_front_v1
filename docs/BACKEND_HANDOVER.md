@@ -61,3 +61,12 @@ See [prioritized backlog](BACKEND_BACKLOG.md). Build in isolated staging with fi
 ## Release evidence and owner sign-off
 
 Use the stage reports and exact GitHub Actions run to reproduce the current showroom. Owner review remains separate from automated verification; confirm brand, contact channel, prices, feature priorities and target pilot. Only after owner approval should the backend team finalize API and migration plans. Public contact is not configured; local brief copy is not a lead submission.
+
+## Stage 7 update
+The new product structure is documented in UX_ARCHITECTURE.md and DESIGN_SYSTEM_V2.md. Four app shells, not four backend services. Preserve authorized tenant/project scope and add server-derived attention and project counters when replacing demo reads. No new mutation contract or database schema. Owner UX approval and Stage 8–9 refinement remain before final handover.
+
+## Stage 8 update
+Implement server-authorized campaign audit projections and granted agency client/project summaries alongside existing read models. Campaign query IDs are selection only; backend must validate scope. Keep marketing estimates and actual verified CRM outcomes distinct. Browser-session onboarding draft is local UI state, not a server-side draft contract. Stage 9 and independent owner acceptance remain pending before final commercial handover.
+
+## Stage 9 handover
+Operations readiness, group availability and device/job activity are scoped read projections. Authoritative production capacity must use actual queue/device adapter, tenant checks, durable reservation/locking, timeouts and auditable actions. Finance and connection summaries reuse existing invoice/ledger and connector contracts. Keep provider execution, secrets, payment reconciliation and production authorization server-side. PWA never caches working records and is not an offline database. See RELEASE_CANDIDATE_V2.md for exact candidate and release sequence. No live backend implementation, independent user approval or production promotion claimed.
